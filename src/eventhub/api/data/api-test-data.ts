@@ -3,7 +3,7 @@ import { Category, CreateEventInput } from '../types';
 import { USER } from '../../config';
 
 /** ISO date `daysAhead` days from now (UTC) at the given hour/minute, so event dates never go stale. */
-const futureDate = (daysAhead: number, hour = 9, minute = 0): string => {
+export const futureDate = (daysAhead: number, hour = 9, minute = 0): string => {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + daysAhead);
   d.setUTCHours(hour, minute, 0, 0);

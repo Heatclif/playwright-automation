@@ -1,4 +1,3 @@
-// tests/eventhub/api/api-health.spec.ts
 import { test, expect } from '../../../src/eventhub/api/api-fixtures';
 import { HealthBuilder } from '../../../src/eventhub/api/builders/health-builder';
 import { apiTestData } from '../../../src/eventhub/api/data/api-test-data';
@@ -31,7 +30,6 @@ test.describe('Health & Config API @api_health', () => {
   });
 
   test('health check requires no authentication', async ({ api: { client, healthApi } }) => {
-    // Explicitly unauthenticated
     client.set_auth_token(null);
 
     const response = await healthApi.get_health();
@@ -41,16 +39,13 @@ test.describe('Health & Config API @api_health', () => {
   });
 
   test('health check responds with JSON and accepts custom headers via HealthBuilder', async ({ api: { client } }) => {
-    // 1. Obtain custom headers from data layer and build options via HealthBuilder
     const customHeaderData = apiTestData.health.customHeaders;
     const builderOptions = new HealthBuilder()
       .with_headers(customHeaderData)
       .build();
 
-    // 2. Perform GET /health with builder options
     const response = await client.get('/health', builderOptions);
 
-    // 3. Assert status and contract headers
     expect(response.status).toBe(200);
     const contentType = response.headers['content-type'] ?? '';
     expect(contentType).toContain('application/json');
