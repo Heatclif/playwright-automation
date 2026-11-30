@@ -3,10 +3,10 @@
 **Canonical registry:** [AGENTS.md](../AGENTS.md)  
 **Framework conventions:** [.ai_documentation/README.md](../.ai_documentation/README.md)
 
-## Agents & Skills
+## Agents & Skills (Thin Pointer)
 
-- **Agent definitions (single source of truth):** `.agents/agents/<name>/<name>.md` (`orchestrator`, `planner`, `generator`, `reviewer`, `healer`, `vidura`) — see `AGENTS.md` for the full registry and roles.
-- **Canonical skills:** `.claude/skills/<name>/SKILL.md` (`add-playwright-test`, `review-framework-code`, `script-healer`, `failure-analysis`, `git-commit`), plus `.agents/skills/` (`orchestrator`, `workflow-router`).
+- **Canonical workflow agents:** `.claude/agents/<name>.md` (`orchestrator`, `planner`, `generator`, `reviewer`, `healer`) — wrapped in `.agents/agents/`. Standalone `@vidura` remains at `.agents/agents/vidura/vidura.md`.
+- **Canonical skills:** `.claude/skills/<name>/SKILL.md` (`add-playwright-test`, `failure-analysis`, `git-commit`, `orchestrator`, `review-framework-code`, `script-healer`, `workflow-router`) — wrapped in `.agents/skills/`.
 - **Canonical paths:**
   - Inputs: `artifacts/inputs/requirements.md`, `artifacts/inputs/openapi.json`
   - Cross-sprint RTM: `artifacts/rtm/rtm.json`

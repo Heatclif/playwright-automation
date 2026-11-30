@@ -1,13 +1,363 @@
 {
-  "runId": "heal-2026-11-27T12:40:59.544Z",
-  "timestamp": "2026-11-27T12:40:59.544Z",
+  "runId": "heal-2026-11-30T06:35:25.732Z",
+  "timestamp": "2026-11-30T06:35:25.732Z",
   "summary": {
-    "totalTests": 0,
-    "testsFixed": 0,
+    "totalTests": 57,
+    "testsFixed": 48,
     "testsSkipped": 0,
-    "healRate": "100.0%",
+    "healRate": "84.2%",
     "status": "completed"
   },
-  "testsHealed": [],
-  "rtmUpdates": []
+  "testsHealed": [
+    {
+      "specFile": "gen_18_home-page-events-listing.spec.ts",
+      "failureCategory": "timeout",
+      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_26_accessibility.spec.ts",
+      "failureCategory": "script",
+      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_26_accessibility.spec.ts",
+      "failureCategory": "script",
+      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_26_accessibility.spec.ts",
+      "failureCategory": "script",
+      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_26_accessibility.spec.ts",
+      "failureCategory": "script",
+      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_27_error-handling.spec.ts",
+      "failureCategory": "timeout",
+      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_27_error-handling.spec.ts",
+      "failureCategory": "timeout",
+      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_27_error-handling.spec.ts",
+      "failureCategory": "timeout",
+      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_27_error-handling.spec.ts",
+      "failureCategory": "timeout",
+      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    }
+  ],
+  "rtmUpdates": [
+    {
+      "acId": "POST--auth-register",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "POST--auth-login",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--auth-me",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--bookings",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "POST--bookings",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--bookings-ref--ref-",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--bookings--id-",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "DELETE--bookings--id-",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--events",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "POST--events",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--events--id-",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "PUT--events--id-",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "DELETE--events--id-",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--health",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "GET--config",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "AC-LOGIN-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-LOGIN-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-LOGIN-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-LOGIN-004",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-HOME-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-HOME-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-HOME-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-HOME-004",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-HOME-005",
+      "status": "needs-human",
+      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+    },
+    {
+      "acId": "AC-EVENT-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-EVENT-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-EVENT-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-EVENT-004",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-EVENT-005",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "AC-BOOK-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-BOOK-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-BOOK-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-BOOK-004",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-BOOK-005",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    },
+    {
+      "acId": "AC-PROFILE-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-PROFILE-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-PROFILE-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-PROFILE-004",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-ADMIN-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-ADMIN-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-ADMIN-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-ADMIN-004",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-RESP-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-RESP-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-RESP-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-RESP-004",
+      "status": "done",
+      "reason": "Passed live Playwright run (4 passed)"
+    },
+    {
+      "acId": "AC-ACC-001",
+      "status": "needs-human",
+      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+    },
+    {
+      "acId": "AC-ACC-002",
+      "status": "needs-human",
+      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+    },
+    {
+      "acId": "AC-ACC-003",
+      "status": "needs-human",
+      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+    },
+    {
+      "acId": "AC-ACC-004",
+      "status": "needs-human",
+      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+    },
+    {
+      "acId": "AC-ERR-001",
+      "status": "needs-human",
+      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+    },
+    {
+      "acId": "AC-ERR-002",
+      "status": "needs-human",
+      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+    },
+    {
+      "acId": "AC-ERR-003",
+      "status": "needs-human",
+      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+    },
+    {
+      "acId": "AC-ERR-004",
+      "status": "needs-human",
+      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+    },
+    {
+      "acId": "AC-PERF-001",
+      "status": "done",
+      "reason": "Passed live Playwright run (2 passed)"
+    },
+    {
+      "acId": "AC-PERF-002",
+      "status": "done",
+      "reason": "Passed live Playwright run (2 passed)"
+    },
+    {
+      "acId": "AC-PERF-003",
+      "status": "done",
+      "reason": "Passed live Playwright run (1 passed)"
+    }
+  ]
 }

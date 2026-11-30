@@ -318,6 +318,33 @@ The `mcp/allure-report` directory exposes an Allure MCP server used by the Claud
 
 ---
 
+## Agentic QA Pipeline
+
+The repository includes an agentic QA pipeline (`@orchestrator`, `@planner`, `@generator`, `@reviewer`, `@healer` in `.claude/agents/`, with `.agents/` wrappers and `AGENTS.md` registry):
+
+- **Inputs:** `artifacts/inputs/requirements.md`, `artifacts/inputs/openapi.json`
+- **Cross-sprint RTM:** `artifacts/rtm/rtm.json`
+- **Sprint outputs:** `artifacts/outputs/sprint<N>/` (`orchestrator-state.json`, `summary-report.md`, `manual-cases.json`, `review-findings.json`, `healer-analysis.json`, `playwright-results.json`, `planner/`, `generator/`)
+- **Supported modes/stages:** `planner`, `planner-only`, `generator`, `review`, `heal`, `manual-review`, `full`, `route`
+
+Run the CLI pipeline (requires `.env` when `-RunPlaywright true` / `--run-playwright true` is enabled):
+
+```powershell
+# PowerShell wrapper (runs live Playwright on generated specs by default)
+.\.agents\skills\orchestrator\scripts\orchestrator.ps1 -Workflow full -RunPlaywright true -PlaywrightScope generated
+
+# Or directly via tsx
+npx tsx scripts/orchestrate.ts full --run-playwright true --playwright-scope generated
+```
+
+Key live-execution flags:
+- `--run-playwright true|false` (`-RunPlaywright`): execute Playwright against the live site and update `rtm.json` (`done` / `needs-human`).
+- `--playwright-scope generated|all` (`-PlaywrightScope`): run only `gen_*.spec.ts` specs (default) or the full `tests/eventhub` suite (excluding `failing-demo.spec.ts`).
+
+See [`.claude/skills/orchestrator/SKILL.md`](.claude/skills/orchestrator/SKILL.md) for the full flag reference.
+
+---
+
 ## Keeping docs in sync
 
 Per `CLAUDE.md`, `.ai_documentation/` is the **source of truth**. Any change to the framework (folder structure, base classes, fixtures, factory pattern, tags, workflow files, conventions) must update the matching file in `.ai_documentation/` **in the same change**. If code and docs disagree, fix whichever is wrong; never leave them diverging.

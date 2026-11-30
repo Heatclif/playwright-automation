@@ -10,6 +10,7 @@ Guidelines and patterns for AI assistants (and humans) working on this framework
 | [api-layer-conventions.md](api-layer-conventions.md) | adding or changing API tests, builders, API classes or `ApiClient` |
 | [github-actions-tags.md](github-actions-tags.md) | introducing a new tag that must run in CI |
 | [skill-shared-rules.md](skill-shared-rules.md) | writing or running a skill in `.claude/skills/` (Allure data handling, stop-on-error, never weaken tests, no commits) |
+| [rtm-contract.md](rtm-contract.md) | working with `artifacts/rtm/rtm.json` statuses, deduplication, priority/tag inference, or scenario clustering |
 
 ## Keeping this folder up to date
 
@@ -39,7 +40,8 @@ artifacts/           agentic QA inputs & outputs
   rtm/rtm.json       cross-sprint Requirements Traceability Matrix
   outputs/sprint<N>/ planner/, generator/, manual-cases.json, review-findings.json, healer-analysis.json, orchestrator-state.json, summary-report.md
 scripts/
-  orchestrate.ts     deterministic pipeline runner (`npx tsx scripts/orchestrate.ts <stage>`)
-.agents/             canonical agent definitions (`agents/*/*.md`) and skill wrappers (`skills/*/`)
+  orchestrate.ts     deterministic pipeline runner (`npx tsx scripts/orchestrate.ts <stage> [--run-playwright true] [--playwright-scope generated|all]`)
+.claude/             canonical agent definitions (`agents/*.md`) and skills (`skills/*/`)
+.agents/             thin OpenCode/Antigravity wrappers pointing to `.claude/`
 .github/workflows/   regression.yml (matrix) + helper-*.yml (reusable)
 ```

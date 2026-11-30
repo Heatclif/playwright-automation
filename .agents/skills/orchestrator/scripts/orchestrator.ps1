@@ -1,6 +1,6 @@
 ﻿# orchestrator.ps1 — OpenCode wrapper for orchestrator skill
 #
-# Canonical implementation: .agents/agents/orchestrator/orchestrator.md
+# Canonical implementation: .claude/agents/orchestrator.md
 # Delegates to scripts/orchestrate.ts via npx tsx.
 #
 # Usage (from playwright-automation/ directory):
@@ -53,6 +53,14 @@ param(
   [int]$MaxHealingAttempts = 2,
 
   [Parameter(Mandatory=$false)]
+  [ValidateSet("true", "false")]
+  [string]$RunPlaywright = "false",
+
+  [Parameter(Mandatory=$false)]
+  [ValidateSet("generated", "all")]
+  [string]$PlaywrightScope = "generated",
+
+  [Parameter(Mandatory=$false)]
   [string]$StatePath = "artifacts/outputs/sprint1/orchestrator-state.json"
 )
 
@@ -85,6 +93,8 @@ try {
     "--maxIterations", $MaxIterations.ToString(),
     "--qualityGate", $QualityGate,
     "--maxAttempts", $MaxHealingAttempts.ToString(),
+    "--run-playwright", $RunPlaywright,
+    "--playwright-scope", $PlaywrightScope,
     "--statePath", $StatePath
   )
 

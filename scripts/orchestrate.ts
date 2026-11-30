@@ -79,6 +79,7 @@ interface CliConfig {
   maxAttempts: number;
   writeSpecs: boolean;
   runPlaywright: boolean;
+  playwrightScope: 'generated' | 'all';
   failuresPath: string;
 }
 
@@ -168,6 +169,7 @@ function parseCliArgs(argv: string[]): CliConfig {
     maxAttempts: Math.max(1, parseInt(opts.get('maxAttempts') || '2', 10) || 2),
     writeSpecs: opts.get('write-specs') !== 'false',
     runPlaywright: opts.get('run-playwright') === 'true',
+    playwrightScope: opts.get('playwright-scope') === 'all' ? 'all' : 'generated',
     failuresPath: path.resolve(
       PROJECT_ROOT,
       opts.get('failures') || path.join(sprintOutputsDir, 'review-findings.json')
@@ -1037,8 +1039,57 @@ async function runReviewStage(cfg: CliConfig) {
 // Stage 4: Healer — Analyze Review Findings / Failures
 // ============================================================
 
+function hasEnvCredentials(): boolean {
+  if (process.env.EVENTHUB_EMAIL && process.env.EVENTHUB_PASSWORD) return true;
+  const envFile = path.join(PROJECT_ROOT, '.env');
+  if (!fs.existsSync(envFile)) return false;
+  const raw = fs.readFileSync(envFile, 'utf-8');
+  return /^EVENTHUB_EMAIL=\S+/m.test(raw) && /^EVENTHUB_PASSWORD=\S+/m.test(raw);
+}
+
+function classifyErrorText(errText: string): string {
+  const t = errText.toLowerCase();
+  if (t.includes('502') || t.includes('503') || t.includes('504') || t.includes('429') || t.includes('econnreset') || t.includes('etimedout')) {
+    return 'environment';
+  }
+  if (t.includes('timeout') || t.includes('waiting for')) return 'timeout';
+  if (t.includes('locator') || t.includes('strict mode') || t.includes('getby')) return 'locator';
+  if (t.includes('401') || t.includes('403') || t.includes('credentials') || t.includes('login')) return 'application';
+  return 'script';
+}
+
+function collectSpecResults(
+  suite: any,
+  map: Map<string, { passed: number; failed: number; errors: string[] }>
+): void {
+  if (!suite || typeof suite !== 'object') return;
+  for (const spec of suite.specs || []) {
+    const file = path.basename(spec.file || suite.file || '');
+    if (!file) continue;
+    const entry = map.get(file) || { passed: 0, failed: 0, errors: [] };
+    for (const t of spec.tests || []) {
+      const results = t.results || [];
+      const last = results[results.length - 1];
+      if (!last) continue;
+      if (last.status === 'passed' || last.status === 'expected') {
+        entry.passed++;
+      } else if (last.status !== 'skipped') {
+        entry.failed++;
+        const msg = last.error?.message || last.errors?.[0]?.message || `${spec.title} failed (${last.status})`;
+        entry.errors.push(String(msg).split('\n')[0].slice(0, 220));
+      }
+    }
+    map.set(file, entry);
+  }
+  for (const child of suite.suites || []) {
+    collectSpecResults(child, map);
+  }
+}
+
 async function runHealerStage(cfg: CliConfig) {
-  const outputPath = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`, 'healer-analysis.json');
+  const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
+  const outputPath = path.join(sprintOutputsDir, 'healer-analysis.json');
+  const playwrightResultsPath = path.join(sprintOutputsDir, 'playwright-results.json');
   const now = new Date().toISOString();
 
   const findingsJson = readJsonSafe<{ reviews?: any[] }>(cfg.failuresPath, {});
@@ -1068,29 +1119,98 @@ async function runHealerStage(cfg: CliConfig) {
     });
   }
 
-  // Optional live Playwright verification (if --run-playwright true)
+  // Live Playwright execution (when --run-playwright true)
   let playwrightExecuted = false;
-  let playwrightPassed = false;
+  const specResultsMap = new Map<string, { passed: number; failed: number; errors: string[] }>();
+
   if (cfg.runPlaywright) {
-    try {
-      execSync('npx playwright test --list --project=chromium', { cwd: PLAYWRIGHT_DIR, stdio: 'pipe' });
-      // Note: --list verifies compilation/discovery; live execution requires .env credentials
-    } catch {
-      playwrightPassed = false;
+    if (!hasEnvCredentials()) {
+      console.error('  [Healer] ERROR: Missing EVENTHUB_EMAIL/EVENTHUB_PASSWORD in .env or environment.');
+      return {
+        status: 'failed' as const,
+        error: 'Missing live credentials in .env',
+        testsFixed: 0,
+        testsSkipped: 0,
+        needsHuman: 0,
+        healRate: '0.0%',
+        outputPath
+      };
+    }
+
+    const targets: string[] = [];
+    if (cfg.playwrightScope === 'generated') {
+      for (const sub of ['api', 'ui']) {
+        const dir = path.join(cfg.specsDir, sub);
+        if (fs.existsSync(dir)) {
+          for (const f of fs.readdirSync(dir)) {
+            if (f.startsWith('gen_') && f.endsWith('.spec.ts')) {
+              targets.push(path.relative(PLAYWRIGHT_DIR, path.join(dir, f)).replace(/\\/g, '/'));
+            }
+          }
+        }
+      }
+    } else {
+      targets.push('tests/eventhub');
+    }
+
+    if (targets.length > 0) {
+      ensureDir(path.dirname(playwrightResultsPath));
+      const ignoreArg = cfg.playwrightScope === 'all' ? ' --test-ignore="**/failing-demo.spec.ts"' : '';
+      const cmd = `npx playwright test --project=chromium ${targets.join(' ')}${ignoreArg} --reporter=json`;
+      console.log(`  [Healer] Executing live Playwright (${cfg.playwrightScope}: ${targets.length} target(s))...`);
+      try {
+        execSync(cmd, {
+          cwd: PLAYWRIGHT_DIR,
+          stdio: 'pipe',
+          env: { ...process.env, PLAYWRIGHT_JSON_OUTPUT_NAME: playwrightResultsPath }
+        });
+      } catch {
+        // Non-zero exit expected if any spec fails; JSON report still captures per-spec outcomes
+      }
+
+      if (fs.existsSync(playwrightResultsPath)) {
+        playwrightExecuted = true;
+        const report = readJsonSafe<any>(playwrightResultsPath, {});
+        for (const rootSuite of report.suites || []) {
+          collectSpecResults(rootSuite, specResultsMap);
+        }
+      }
     }
   }
 
-  // Update RTM only when real findings exist or live test execution passed
+  // Update RTM from reviewer findings + live Playwright execution results
   const filesWithFindings = new Set(findings.map(f => f.file));
   for (const entry of rtm) {
-    if (entry.status === 'automated-generated') {
-      if (entry.specFile && filesWithFindings.has(entry.specFile)) {
-        entry.status = 'needs-human';
-        rtmUpdates.push({ acId: entry.acId, status: 'needs-human', reason: 'Reviewer findings require attention' });
-      } else if (playwrightExecuted && playwrightPassed) {
-        entry.status = 'done';
-        testsFixed++;
-        rtmUpdates.push({ acId: entry.acId, status: 'done', reason: 'Verified passing in Playwright execution' });
+    if (entry.specFile && filesWithFindings.has(entry.specFile)) {
+      entry.status = 'needs-human';
+      rtmUpdates.push({ acId: entry.acId, status: 'needs-human', reason: 'Reviewer findings require attention' });
+      continue;
+    }
+
+    if (playwrightExecuted && entry.specFile) {
+      const stats = specResultsMap.get(entry.specFile);
+      if (stats) {
+        if (stats.failed === 0 && stats.passed > 0) {
+          entry.status = 'done';
+          testsFixed++;
+          rtmUpdates.push({ acId: entry.acId, status: 'done', reason: `Passed live Playwright run (${stats.passed} passed)` });
+        } else if (stats.failed > 0) {
+          const errMsg = stats.errors[0] || 'Live Playwright test failed';
+          const cat = classifyErrorText(errMsg);
+          if (cat === 'environment') {
+            testsSkipped++;
+          } else {
+            entry.status = 'needs-human';
+            testsHealed.push({
+              specFile: entry.specFile,
+              failureCategory: cat,
+              fixApplied: errMsg,
+              testPasses: false,
+              finalStatus: 'needs-human'
+            });
+            rtmUpdates.push({ acId: entry.acId, status: 'needs-human', reason: errMsg });
+          }
+        }
       }
     }
   }
