@@ -11,3 +11,12 @@ test.describe('API health check', { tag: '@api' }, () => {
     expect(typeof response.data.timestamp).toBe('string');
   });
 });
+
+test.describe('Get public feature flags', { tag: '@api' }, () => {
+  test('GET--config-14: GET /config', async ({ api: { healthApi } }) => {
+    const response = await healthApi.get_config();
+
+    expect(response.status).toBe(200);
+    expect(typeof response.data.showExploreLinks).toBe('boolean');
+  });
+});

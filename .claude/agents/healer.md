@@ -1,6 +1,7 @@
 ---
 name: healer
 description: Failure analysis and test repair agent for the hybrid QA workflow
+tools: Read, Write, Edit, Bash, Glob, Grep, mcp__allure-report__*, mcp__playwright__*
 ---
 
 # QA Healer Agent

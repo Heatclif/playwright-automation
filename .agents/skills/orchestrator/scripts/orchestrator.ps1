@@ -65,6 +65,12 @@ param(
   [string]$Phase = "final",
 
   [Parameter(Mandatory=$false)]
+  [int]$MaxDurationMs = 300000,
+
+  [Parameter(Mandatory=$false)]
+  [int]$MaxTokens = 100000,
+
+  [Parameter(Mandatory=$false)]
   [string]$StatePath = "artifacts/outputs/sprint1/orchestrator-state.json"
 )
 
@@ -100,6 +106,8 @@ try {
     "--run-playwright", $RunPlaywright,
     "--playwright-scope", $PlaywrightScope,
     "--phase", $Phase,
+    "--max-duration-ms", $MaxDurationMs.ToString(),
+    "--max-tokens", $MaxTokens.ToString(),
     "--statePath", $StatePath
   )
 

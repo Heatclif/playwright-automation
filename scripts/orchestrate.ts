@@ -81,6 +81,10 @@ interface CliConfig {
   runPlaywright: boolean;
   playwrightScope: 'generated' | 'all';
   phase: 'triage' | 'final';
+  memoryPath: string;
+  maxDurationMs: number;
+  maxTokensBudget: number;
+  tokensUsed: number;
   failuresPath: string;
 }
 
@@ -172,6 +176,10 @@ function parseCliArgs(argv: string[]): CliConfig {
     runPlaywright: opts.get('run-playwright') === 'true',
     playwrightScope: opts.get('playwright-scope') === 'all' ? 'all' : 'generated',
     phase: opts.get('phase') === 'triage' ? 'triage' : 'final',
+    memoryPath: path.resolve(PROJECT_ROOT, opts.get('memory') || path.join(artifactsDir, 'memory.jsonl')),
+    maxDurationMs: Math.max(1000, parseInt(opts.get('max-duration-ms') || '300000', 10) || 300000),
+    maxTokensBudget: Math.max(0, parseInt(opts.get('max-tokens') || '100000', 10) || 100000),
+    tokensUsed: Math.max(0, parseInt(opts.get('tokens-used') || '0', 10) || 0),
     failuresPath: path.resolve(
       PROJECT_ROOT,
       opts.get('failures') || path.join(sprintOutputsDir, 'review-findings.json')
@@ -202,6 +210,38 @@ function readJsonSafe<T>(filePath: string, fallback: T): T {
 function writeJson(filePath: string, data: unknown): void {
   ensureDir(path.dirname(filePath));
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+}
+
+interface MemoryEntry {
+  timestamp: string;
+  runId: string;
+  sprint: number;
+  stage: string;
+  status: string;
+  durationMs: number;
+  specFile?: string;
+  failureCategory?: string;
+  signature?: string;
+  notes?: string;
+}
+
+function loadMemory(memoryPath: string): MemoryEntry[] {
+  if (!fs.existsSync(memoryPath)) return [];
+  const lines = fs.readFileSync(memoryPath, 'utf-8').split(/\r?\n/).filter(Boolean);
+  const out: MemoryEntry[] = [];
+  for (const line of lines) {
+    try {
+      out.push(JSON.parse(line) as MemoryEntry);
+    } catch {
+      // skip malformed line
+    }
+  }
+  return out;
+}
+
+function appendMemory(memoryPath: string, entry: MemoryEntry): void {
+  ensureDir(path.dirname(memoryPath));
+  fs.appendFileSync(memoryPath, JSON.stringify(entry) + '\n');
 }
 
 function loadAndNormalizeRtm(rtmPath: string): RtmEntry[] {
@@ -673,6 +713,28 @@ ${tests}
 `;
 }
 
+function deriveScenarioGroup(sc: Scenario): { label: string; slug: string } {
+  if (sc.testType === 'api') {
+    const p = (sc.path || '').toLowerCase();
+    if (p.startsWith('/auth')) return { label: 'Auth API', slug: 'auth' };
+    if (p.startsWith('/bookings')) return { label: 'Bookings API', slug: 'bookings' };
+    if (p.startsWith('/events')) return { label: 'Events API', slug: 'events' };
+    if (p.startsWith('/health') || p.startsWith('/config')) {
+      return { label: 'Health & Config API', slug: 'health' };
+    }
+    const nonGenericTag = (sc.tags || []).find(t => t !== '@regression' && t !== '@api');
+    if (nonGenericTag) {
+      const clean = nonGenericTag.replace(/^@/, '');
+      return { label: `${clean} API`, slug: sanitizeFileSlug(clean) };
+    }
+  }
+  const storySlug = sanitizeFileSlug(sc.story || 'general');
+  if (storySlug.includes('authentication') || storySlug === 'login') {
+    return { label: sc.story, slug: 'auth' };
+  }
+  return { label: sc.story, slug: storySlug };
+}
+
 async function runGeneratorStage(cfg: CliConfig, includeVariants = false) {
   const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
   const plannerDir = path.join(sprintOutputsDir, 'planner');
@@ -704,13 +766,18 @@ async function runGeneratorStage(cfg: CliConfig, includeVariants = false) {
   const newManualCases: any[] = [];
   const generatedSpecs: Array<{ filePath: string; fileName: string; testType: 'ui' | 'api' }> = [];
 
-  // Cluster by testType + story (up to 4 per spec)
-  const clusters = new Map<string, Scenario[]>();
+  // Group by testType + domain/feature slug so similar UI & API scenarios share one spec file
+  const clusters = new Map<string, { label: string; slug: string; testType: 'ui' | 'api'; items: Scenario[] }>();
   for (const sc of scenarios) {
-    const key = `${sc.testType}::${sc.story}`;
-    const list = clusters.get(key) || [];
-    list.push(sc);
-    clusters.set(key, list);
+    const testType = (sc.testType === 'api' ? 'api' : 'ui') as 'ui' | 'api';
+    const group = deriveScenarioGroup(sc);
+    const key = `${testType}::${group.slug}`;
+    const existing = clusters.get(key);
+    if (existing) {
+      existing.items.push(sc);
+    } else {
+      clusters.set(key, { label: group.label, slug: group.slug, testType, items: [sc] });
+    }
   }
 
   const uiOutDir = path.join(cfg.specsDir, 'ui');
@@ -720,80 +787,74 @@ async function runGeneratorStage(cfg: CliConfig, includeVariants = false) {
     ensureDir(apiOutDir);
   }
 
-  let specCounter = 1;
   const now = new Date().toISOString();
 
-  for (const [clusterKey, list] of clusters.entries()) {
-    const [testTypeStr, story] = clusterKey.split('::');
-    const testType = (testTypeStr === 'api' ? 'api' : 'ui') as 'ui' | 'api';
+  for (const cluster of clusters.values()) {
+    const { label, slug, testType, items: batch } = cluster;
+    const specName = `gen_${slug}.spec.ts`;
+    const targetDir = testType === 'api' ? apiOutDir : uiOutDir;
+    const fullSpecPath = path.join(targetDir, specName);
 
-    for (let i = 0; i < list.length; i += 4) {
-      const batch = list.slice(i, i + 4);
-      const specName = `gen_${String(specCounter++).padStart(2, '0')}_${sanitizeFileSlug(story)}.spec.ts`;
-      const targetDir = testType === 'api' ? apiOutDir : uiOutDir;
-      const fullSpecPath = path.join(targetDir, specName);
-
-      // Generate manual cases if mode is 'manual' or 'both'
-      if (cfg.mode === 'manual' || cfg.mode === 'both') {
-        for (const sc of batch) {
-          if (!existingManualIds.has(sc.id)) {
-            newManualCases.push({
-              id: sc.id,
-              title: sc.title,
-              type: cfg.mode === 'manual' ? 'manual' : 'automated',
-              preconditions: [sc.story],
-              steps: sc.steps && sc.steps.length > 0 ? sc.steps : [`Verify ${sc.title}`],
-              expectedResult: sc.description || `Expected behavior verified for ${sc.title}`,
-              priority: sc.priority,
-              tags: sc.tags,
-              oracle: 'characterisation',
-              coverageGapWeight: sc.priority === 'P1' ? 5 : 3,
-              sourceRef: sc.id
-            });
-            existingManualIds.add(sc.id);
-          }
-        }
-      }
-
-      // Generate spec files if mode is 'specs' or 'both'
-      if (cfg.mode === 'specs' || cfg.mode === 'both') {
-        // Guardrail: never overwrite existing spec files
-        if (cfg.writeSpecs && !fs.existsSync(fullSpecPath)) {
-          const content = testType === 'api'
-            ? buildValidApiSpec(story, batch)
-            : buildValidUiSpec(story, batch);
-          fs.writeFileSync(fullSpecPath, content);
-        }
-        generatedSpecs.push({ filePath: fullSpecPath, fileName: specName, testType });
-      }
-
-      // Update RTM entries
+    // Generate manual cases if mode is 'manual' or 'both'
+    if (cfg.mode === 'manual' || cfg.mode === 'both') {
       for (const sc of batch) {
-        const existing = rtmById.get(sc.id);
-        const nextStatus: RtmStatus = cfg.mode === 'manual' ? 'planned' : 'automated-generated';
-        if (existing) {
-          existing.manualCaseId = sc.id;
-          if (cfg.mode !== 'manual') existing.specFile = specName;
-          if (existing.status === 'planned' || existing.status === 'manual-reviewed') {
-            existing.status = nextStatus;
-          }
-          existing.lastGenerated = now;
-        } else {
-          const entry: RtmEntry = {
-            acId: sc.id,
-            acText: sc.title,
-            story: sc.story,
-            technique: sc.technique,
+        if (!existingManualIds.has(sc.id)) {
+          newManualCases.push({
+            id: sc.id,
+            title: sc.title,
+            type: cfg.mode === 'manual' ? 'manual' : 'automated',
+            preconditions: [sc.story],
+            steps: sc.steps && sc.steps.length > 0 ? sc.steps : [`Verify ${sc.title}`],
+            expectedResult: sc.description || `Expected behavior verified for ${sc.title}`,
             priority: sc.priority,
             tags: sc.tags,
-            manualCaseId: sc.id,
-            ...(cfg.mode !== 'manual' ? { specFile: specName } : {}),
-            status: nextStatus,
-            lastGenerated: now
-          };
-          rtm.push(entry);
-          rtmById.set(sc.id, entry);
+            oracle: 'characterisation',
+            coverageGapWeight: sc.priority === 'P1' ? 5 : 3,
+            sourceRef: sc.id
+          });
+          existingManualIds.add(sc.id);
         }
+      }
+    }
+
+    // Generate spec files if mode is 'specs' or 'both'
+    if (cfg.mode === 'specs' || cfg.mode === 'both') {
+      // Guardrail: never overwrite existing spec files
+      if (cfg.writeSpecs && !fs.existsSync(fullSpecPath)) {
+        const content = testType === 'api'
+          ? buildValidApiSpec(label, batch)
+          : buildValidUiSpec(label, batch);
+        fs.writeFileSync(fullSpecPath, content);
+      }
+      generatedSpecs.push({ filePath: fullSpecPath, fileName: specName, testType });
+    }
+
+    // Update RTM entries
+    for (const sc of batch) {
+      const existing = rtmById.get(sc.id);
+      const nextStatus: RtmStatus = cfg.mode === 'manual' ? 'planned' : 'automated-generated';
+      if (existing) {
+        existing.manualCaseId = sc.id;
+        if (cfg.mode !== 'manual') existing.specFile = specName;
+        if (existing.status === 'planned' || existing.status === 'manual-reviewed') {
+          existing.status = nextStatus;
+        }
+        existing.lastGenerated = now;
+      } else {
+        const entry: RtmEntry = {
+          acId: sc.id,
+          acText: sc.title,
+          story: sc.story,
+          technique: sc.technique,
+          priority: sc.priority,
+          tags: sc.tags,
+          manualCaseId: sc.id,
+          ...(cfg.mode !== 'manual' ? { specFile: specName } : {}),
+          status: nextStatus,
+          lastGenerated: now
+        };
+        rtm.push(entry);
+        rtmById.set(sc.id, entry);
       }
     }
   }
@@ -1223,6 +1284,13 @@ async function runHealerStage(cfg: CliConfig) {
   }
 
   // Update RTM from reviewer findings + triage RCA + live Playwright execution results
+  const priorMemory = loadMemory(cfg.memoryPath);
+  const priorFailedKeys = new Set(
+    priorMemory
+      .filter(m => m.status === 'needs-human' && m.specFile && m.failureCategory)
+      .map(m => `${m.specFile}::${m.failureCategory}`)
+  );
+
   const filesWithFindings = new Set(findings.map(f => f.file));
   for (const entry of rtm) {
     if (entry.specFile && filesWithFindings.has(entry.specFile)) {
@@ -1242,6 +1310,7 @@ async function runHealerStage(cfg: CliConfig) {
           const errMsg = stats.errors[0] || 'Live Playwright test failed';
           const triage = triageBySpec.get(entry.specFile);
           const cat = triage?.category || classifyErrorText(errMsg);
+          const seenInMemory = priorFailedKeys.has(`${entry.specFile}::${cat}`);
           if (triage?.healerAction === 'skip' || cat === 'infra-flake' || cat === 'environment') {
             testsSkipped++;
           } else {
@@ -1250,7 +1319,10 @@ async function runHealerStage(cfg: CliConfig) {
               specFile: entry.specFile,
               failureCategory: cat,
               healerAction: triage?.healerAction || 'heal',
-              fixApplied: errMsg,
+              seenInMemory,
+              fixApplied: seenInMemory
+                ? `[Memory guard: prior unresolved ${cat}] ${errMsg}`
+                : errMsg,
               testPasses: false,
               finalStatus: 'needs-human'
             });
@@ -1261,6 +1333,20 @@ async function runHealerStage(cfg: CliConfig) {
     }
   }
   writeJson(cfg.rtmPath, rtm);
+
+  for (const th of testsHealed) {
+    appendMemory(cfg.memoryPath, {
+      timestamp: now,
+      runId: `heal-${now}`,
+      sprint: cfg.sprint,
+      stage: 'healer',
+      status: 'needs-human',
+      durationMs: 0,
+      specFile: th.specFile,
+      failureCategory: th.failureCategory,
+      signature: th.fixApplied
+    });
+  }
 
   const totalHandled = testsFixed + testsHealed.length + testsSkipped;
   const healRate = totalHandled > 0
@@ -1350,8 +1436,13 @@ function meetsQualityGate(passRateStr: string, gate: string): boolean {
 }
 
 async function runFullPipeline(cfg: CliConfig) {
+  const pipelineStart = Date.now();
+  const runId = `orchestrator-${new Date().toISOString().replace(/[:.]/g, '-')}`;
   let iteration = 0;
   let maxIter = cfg.loop ? cfg.maxIterations : 1;
+  let durationExceeded = false;
+  let budgetExceeded = false;
+  const memoryBefore = loadMemory(cfg.memoryPath).length;
 
   let plannerResult: any = null;
   let generatorResult: any = null;
@@ -1359,23 +1450,41 @@ async function runFullPipeline(cfg: CliConfig) {
   let healerResult: any = null;
   let rcaResult: any = null;
 
+  const checkGuardrails = (phaseName: string): boolean => {
+    if (Date.now() - pipelineStart > cfg.maxDurationMs) {
+      durationExceeded = true;
+      console.warn(`  [Guardrail] maxDurationMs (${cfg.maxDurationMs}ms) exceeded before ${phaseName}; halting pipeline.`);
+      return false;
+    }
+    if (cfg.tokensUsed > cfg.maxTokensBudget) {
+      budgetExceeded = true;
+      console.warn(`  [Guardrail] maxTokensBudget (${cfg.tokensUsed} > ${cfg.maxTokensBudget}) exceeded before ${phaseName}; halting pipeline.`);
+      return false;
+    }
+    return true;
+  };
+
   while (iteration < maxIter) {
     iteration++;
     console.log(`\n--- Pipeline Iteration ${iteration}/${maxIter} ---`);
 
+    if (!checkGuardrails('planner')) break;
     console.log('─ PHASE 1: PLANNER ─');
-    plannerResult = await runPlannerStage(cfg);
+    let t0 = Date.now();
+    plannerResult = { ...(await runPlannerStage(cfg)), durationMs: Date.now() - t0 };
     if (plannerResult.status === 'failed' || plannerResult.scenariosGenerated === 0) {
       throw new Error(`Planner stage failed: ${plannerResult.error || '0 scenarios generated'}`);
     }
 
+    if (!checkGuardrails('generator')) break;
     console.log('─ PHASE 2: GENERATOR ─');
-    generatorResult = await runGeneratorStage(cfg, false);
+    t0 = Date.now();
+    generatorResult = { ...(await runGeneratorStage(cfg, false)), durationMs: Date.now() - t0 };
     if (generatorResult.status === 'failed') {
       throw new Error(`Generator stage failed: ${generatorResult.error || 'unknown error'}`);
     }
 
-    if (cfg.gapAnalysis) {
+    if (cfg.gapAnalysis && checkGuardrails('gap-loop')) {
       console.log('─ PHASE 3: GAP ANALYSIS LOOP ─');
       let gapIter = 0;
       let prevGaps = Infinity;
@@ -1396,43 +1505,75 @@ async function runFullPipeline(cfg: CliConfig) {
         }
         prevGaps = gapReport.gapsDetected;
         console.log(`  [GapLoop] Iteration ${gapIter}: re-running generator for ${gapReport.gapsDetected} gaps...`);
-        generatorResult = await runGeneratorStage(cfg, true);
+        t0 = Date.now();
+        generatorResult = { ...(await runGeneratorStage(cfg, true)), durationMs: Date.now() - t0 };
       }
     }
 
-    if (cfg.reviewerIntegration) {
+    if (cfg.reviewerIntegration && checkGuardrails('review')) {
       console.log('─ PHASE 4: REVIEW ─');
-      reviewResult = await runReviewStage(cfg);
-    } else {
-      reviewResult = { status: 'skipped', passRate: '100.0%', totalSpecs: 0, passed: 0, failed: 0, findingsCount: 0 };
+      t0 = Date.now();
+      reviewResult = { ...(await runReviewStage(cfg)), durationMs: Date.now() - t0 };
+    } else if (!cfg.reviewerIntegration) {
+      reviewResult = { status: 'skipped', passRate: '100.0%', totalSpecs: 0, passed: 0, failed: 0, findingsCount: 0, durationMs: 0 };
     }
 
+    if (!checkGuardrails('healer')) break;
     console.log('─ PHASE 5: HEALER ─');
-    healerResult = await runHealerStage(cfg);
+    t0 = Date.now();
+    healerResult = { ...(await runHealerStage(cfg)), durationMs: Date.now() - t0 };
 
-    if (healerResult.needsHuman > 0) {
+    if (healerResult.needsHuman > 0 && checkGuardrails('rca')) {
       console.log('─ PHASE 6: RCA (FINAL DEFECT CLUSTERING) ─');
-      rcaResult = await runRcaStage(cfg, 'final');
-    } else {
-      rcaResult = { status: 'skipped', phase: 'final', totalClusters: 0, healableClusters: 0, escalatedClusters: 0 };
+      t0 = Date.now();
+      rcaResult = { ...(await runRcaStage(cfg, 'final')), durationMs: Date.now() - t0 };
+    } else if (!rcaResult) {
+      rcaResult = { status: 'skipped', phase: 'final', totalClusters: 0, healableClusters: 0, escalatedClusters: 0, durationMs: 0 };
     }
 
-    if (!cfg.loop || meetsQualityGate(reviewResult.passRate, cfg.qualityGate)) {
+    if (!cfg.loop || meetsQualityGate(reviewResult?.passRate || '0%', cfg.qualityGate)) {
       break;
     }
   }
 
+  const pipelineDurationMs = Date.now() - pipelineStart;
   const now = new Date().toISOString();
   const reportPath = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`, 'summary-report.md');
   const overallStatus =
-    reviewResult?.failed > 0 || healerResult?.needsHuman > 0 ? 'partial' : 'success';
+    durationExceeded || budgetExceeded
+      ? 'aborted-guardrail'
+      : reviewResult?.failed > 0 || healerResult?.needsHuman > 0
+        ? 'partial'
+        : 'success';
+
+  appendMemory(cfg.memoryPath, {
+    timestamp: now,
+    runId,
+    sprint: cfg.sprint,
+    stage: 'full',
+    status: overallStatus,
+    durationMs: pipelineDurationMs,
+    notes: `specs=${generatorResult?.specsGenerated || 0}, review=${reviewResult?.passRate || 'N/A'}, fixed=${healerResult?.testsFixed || 0}, needsHuman=${healerResult?.needsHuman || 0}`
+  });
+  const memoryAfter = loadMemory(cfg.memoryPath).length;
 
   const summary = {
-    runId: `orchestrator-${now.replace(/[:.]/g, '-')}`,
+    runId,
     timestamp: now,
     workflow: 'full',
     sprintNumber: cfg.sprint,
     iterationsExecuted: iteration,
+    pipelineDurationMs,
+    guardrails: {
+      maxDurationMs: cfg.maxDurationMs,
+      durationExceeded,
+      maxTokensBudget: cfg.maxTokensBudget,
+      tokensUsed: cfg.tokensUsed,
+      budgetExceeded,
+      memoryPath: cfg.memoryPath,
+      memoryEntriesRead: memoryBefore,
+      memoryEntriesWritten: memoryAfter - memoryBefore
+    },
     planner: plannerResult,
     generator: generatorResult,
     review: reviewResult,
@@ -1443,11 +1584,13 @@ async function runFullPipeline(cfg: CliConfig) {
       reviewPassRate: reviewResult?.passRate || 'N/A',
       healRate: healerResult?.healRate || 'N/A',
       rcaClusters: rcaResult?.totalClusters || 0,
+      pipelineDurationMs,
       overallStatus
     },
     outputs: {
       specsDirectory: cfg.specsDir,
       rtmPath: cfg.rtmPath,
+      memoryPath: cfg.memoryPath,
       reportPath,
       statePath: cfg.statePath
     }

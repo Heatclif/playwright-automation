@@ -38,6 +38,7 @@ tests/eventhub/      specs (one file per feature area; generated specs use `gen_
 artifacts/           agentic QA inputs & outputs
   inputs/            requirements.md, openapi.json
   rtm/rtm.json       cross-sprint Requirements Traceability Matrix
+  memory.jsonl       persistent execution & healing memory across runs
   outputs/sprint<N>/ planner/, generator/, manual-cases.json, review-findings.json, healer-analysis.json, rca-report.json, rca-report.md, orchestrator-state.json, summary-report.md
 scripts/
   orchestrate.ts     deterministic pipeline runner (`npx tsx scripts/orchestrate.ts <stage> [--run-playwright true] [--playwright-scope generated|all]`)

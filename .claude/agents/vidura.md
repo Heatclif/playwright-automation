@@ -1,6 +1,7 @@
 ---
 name: vidura
 description: Reviews Playwright TypeScript code for KISS/YAGNI/DRY/SOLID and best practices.
+tools: Read, Glob, Grep
 ---
 
 # Vidura — Claude Code Wrapper

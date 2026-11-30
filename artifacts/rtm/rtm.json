@@ -11,9 +11,9 @@
       "@Auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "POST--auth-register",
-    "specFile": "gen_01_register-a-new-user.spec.ts"
+    "specFile": "gen_auth.spec.ts"
   },
   {
     "acId": "POST--auth-login",
@@ -27,9 +27,9 @@
       "@Auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "POST--auth-login",
-    "specFile": "gen_02_log-in-with-existing-credentials.spec.ts"
+    "specFile": "gen_auth.spec.ts"
   },
   {
     "acId": "GET--auth-me",
@@ -43,9 +43,9 @@
       "@Auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--auth-me",
-    "specFile": "gen_03_get-the-currently-authenticated-user.spec.ts"
+    "specFile": "gen_auth.spec.ts"
   },
   {
     "acId": "GET--bookings",
@@ -59,9 +59,9 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--bookings",
-    "specFile": "gen_04_list-all-bookings.spec.ts"
+    "specFile": "gen_bookings.spec.ts"
   },
   {
     "acId": "POST--bookings",
@@ -75,9 +75,9 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "POST--bookings",
-    "specFile": "gen_05_create-a-booking-buy-tickets.spec.ts"
+    "specFile": "gen_bookings.spec.ts"
   },
   {
     "acId": "GET--bookings-ref--ref-",
@@ -91,9 +91,9 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--bookings-ref--ref-",
-    "specFile": "gen_06_look-up-a-booking-by-reference-code.spec.ts"
+    "specFile": "gen_bookings.spec.ts"
   },
   {
     "acId": "GET--bookings--id-",
@@ -107,9 +107,9 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--bookings--id-",
-    "specFile": "gen_07_get-a-single-booking-by-id.spec.ts"
+    "specFile": "gen_bookings.spec.ts"
   },
   {
     "acId": "DELETE--bookings--id-",
@@ -123,9 +123,9 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "DELETE--bookings--id-",
-    "specFile": "gen_08_cancel-a-booking.spec.ts"
+    "specFile": "gen_bookings.spec.ts"
   },
   {
     "acId": "GET--events",
@@ -139,9 +139,9 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--events",
-    "specFile": "gen_09_list-all-events.spec.ts"
+    "specFile": "gen_events.spec.ts"
   },
   {
     "acId": "POST--events",
@@ -155,9 +155,9 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "POST--events",
-    "specFile": "gen_10_create-a-new-event.spec.ts"
+    "specFile": "gen_events.spec.ts"
   },
   {
     "acId": "GET--events--id-",
@@ -171,9 +171,9 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--events--id-",
-    "specFile": "gen_11_get-a-single-event-by-id.spec.ts"
+    "specFile": "gen_events.spec.ts"
   },
   {
     "acId": "PUT--events--id-",
@@ -187,9 +187,9 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "PUT--events--id-",
-    "specFile": "gen_12_update-an-event.spec.ts"
+    "specFile": "gen_events.spec.ts"
   },
   {
     "acId": "DELETE--events--id-",
@@ -203,9 +203,9 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "DELETE--events--id-",
-    "specFile": "gen_13_delete-an-event.spec.ts"
+    "specFile": "gen_events.spec.ts"
   },
   {
     "acId": "GET--health",
@@ -219,9 +219,9 @@
       "@Health"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--health",
-    "specFile": "gen_14_api-health-check.spec.ts"
+    "specFile": "gen_health.spec.ts"
   },
   {
     "acId": "GET--config",
@@ -235,9 +235,9 @@
       "@Config"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "GET--config",
-    "specFile": "gen_15_get-public-feature-flags.spec.ts"
+    "specFile": "gen_health.spec.ts"
   },
   {
     "acId": "AC-LOGIN-001",
@@ -251,9 +251,9 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-LOGIN-001",
-    "specFile": "gen_16_user-authentication-flow.spec.ts"
+    "specFile": "gen_auth.spec.ts"
   },
   {
     "acId": "AC-LOGIN-002",
@@ -267,9 +267,9 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-LOGIN-002",
-    "specFile": "gen_16_user-authentication-flow.spec.ts"
+    "specFile": "gen_auth.spec.ts"
   },
   {
     "acId": "AC-LOGIN-003",
@@ -283,9 +283,9 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-LOGIN-003",
-    "specFile": "gen_16_user-authentication-flow.spec.ts"
+    "specFile": "gen_auth.spec.ts"
   },
   {
     "acId": "AC-LOGIN-004",
@@ -299,9 +299,9 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-LOGIN-004",
-    "specFile": "gen_16_user-authentication-flow.spec.ts"
+    "specFile": "gen_auth.spec.ts"
   },
   {
     "acId": "AC-HOME-001",
@@ -315,10 +315,10 @@
       "@smoke",
       "@events"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-HOME-001",
-    "specFile": "gen_17_home-page-events-listing.spec.ts"
+    "specFile": "gen_home-page-events-listing.spec.ts"
   },
   {
     "acId": "AC-HOME-002",
@@ -331,10 +331,10 @@
       "@ui",
       "@events"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-HOME-002",
-    "specFile": "gen_17_home-page-events-listing.spec.ts"
+    "specFile": "gen_home-page-events-listing.spec.ts"
   },
   {
     "acId": "AC-HOME-003",
@@ -347,10 +347,10 @@
       "@ui",
       "@events"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-HOME-003",
-    "specFile": "gen_17_home-page-events-listing.spec.ts"
+    "specFile": "gen_home-page-events-listing.spec.ts"
   },
   {
     "acId": "AC-HOME-004",
@@ -363,10 +363,10 @@
       "@ui",
       "@events"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-HOME-004",
-    "specFile": "gen_17_home-page-events-listing.spec.ts"
+    "specFile": "gen_home-page-events-listing.spec.ts"
   },
   {
     "acId": "AC-HOME-005",
@@ -380,9 +380,9 @@
       "@events"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-HOME-005",
-    "specFile": "gen_18_home-page-events-listing.spec.ts"
+    "specFile": "gen_home-page-events-listing.spec.ts"
   },
   {
     "acId": "AC-EVENT-001",
@@ -397,9 +397,9 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-EVENT-001",
-    "specFile": "gen_19_event-details-page.spec.ts"
+    "specFile": "gen_event-details-page.spec.ts"
   },
   {
     "acId": "AC-EVENT-002",
@@ -413,9 +413,9 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-EVENT-002",
-    "specFile": "gen_19_event-details-page.spec.ts"
+    "specFile": "gen_event-details-page.spec.ts"
   },
   {
     "acId": "AC-EVENT-003",
@@ -429,9 +429,9 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-EVENT-003",
-    "specFile": "gen_19_event-details-page.spec.ts"
+    "specFile": "gen_event-details-page.spec.ts"
   },
   {
     "acId": "AC-EVENT-004",
@@ -445,9 +445,9 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-EVENT-004",
-    "specFile": "gen_19_event-details-page.spec.ts"
+    "specFile": "gen_event-details-page.spec.ts"
   },
   {
     "acId": "AC-EVENT-005",
@@ -461,9 +461,9 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-EVENT-005",
-    "specFile": "gen_20_event-details-page.spec.ts"
+    "specFile": "gen_event-details-page.spec.ts"
   },
   {
     "acId": "AC-BOOK-001",
@@ -476,10 +476,10 @@
       "@ui",
       "@bookings"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-BOOK-001",
-    "specFile": "gen_21_booking-flow.spec.ts"
+    "specFile": "gen_booking-flow.spec.ts"
   },
   {
     "acId": "AC-BOOK-002",
@@ -492,10 +492,10 @@
       "@ui",
       "@bookings"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-BOOK-002",
-    "specFile": "gen_21_booking-flow.spec.ts"
+    "specFile": "gen_booking-flow.spec.ts"
   },
   {
     "acId": "AC-BOOK-003",
@@ -508,10 +508,10 @@
       "@ui",
       "@bookings"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-BOOK-003",
-    "specFile": "gen_21_booking-flow.spec.ts"
+    "specFile": "gen_booking-flow.spec.ts"
   },
   {
     "acId": "AC-BOOK-004",
@@ -524,10 +524,10 @@
       "@ui",
       "@bookings"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-BOOK-004",
-    "specFile": "gen_21_booking-flow.spec.ts"
+    "specFile": "gen_booking-flow.spec.ts"
   },
   {
     "acId": "AC-BOOK-005",
@@ -540,10 +540,10 @@
       "@ui",
       "@bookings"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-BOOK-005",
-    "specFile": "gen_22_booking-flow.spec.ts"
+    "specFile": "gen_booking-flow.spec.ts"
   },
   {
     "acId": "AC-PROFILE-001",
@@ -558,9 +558,9 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-PROFILE-001",
-    "specFile": "gen_23_user-profile-my-bookings.spec.ts"
+    "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
   {
     "acId": "AC-PROFILE-002",
@@ -574,9 +574,9 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-PROFILE-002",
-    "specFile": "gen_23_user-profile-my-bookings.spec.ts"
+    "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
   {
     "acId": "AC-PROFILE-003",
@@ -590,9 +590,9 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-PROFILE-003",
-    "specFile": "gen_23_user-profile-my-bookings.spec.ts"
+    "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
   {
     "acId": "AC-PROFILE-004",
@@ -606,9 +606,9 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-PROFILE-004",
-    "specFile": "gen_23_user-profile-my-bookings.spec.ts"
+    "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
   {
     "acId": "AC-ADMIN-001",
@@ -622,9 +622,9 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ADMIN-001",
-    "specFile": "gen_24_admin-functions.spec.ts"
+    "specFile": "gen_admin-functions.spec.ts"
   },
   {
     "acId": "AC-ADMIN-002",
@@ -638,9 +638,9 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ADMIN-002",
-    "specFile": "gen_24_admin-functions.spec.ts"
+    "specFile": "gen_admin-functions.spec.ts"
   },
   {
     "acId": "AC-ADMIN-003",
@@ -654,9 +654,9 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ADMIN-003",
-    "specFile": "gen_24_admin-functions.spec.ts"
+    "specFile": "gen_admin-functions.spec.ts"
   },
   {
     "acId": "AC-ADMIN-004",
@@ -670,9 +670,9 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ADMIN-004",
-    "specFile": "gen_24_admin-functions.spec.ts"
+    "specFile": "gen_admin-functions.spec.ts"
   },
   {
     "acId": "AC-RESP-001",
@@ -685,9 +685,9 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-RESP-001",
-    "specFile": "gen_25_responsive-design.spec.ts"
+    "specFile": "gen_responsive-design.spec.ts"
   },
   {
     "acId": "AC-RESP-002",
@@ -700,9 +700,9 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-RESP-002",
-    "specFile": "gen_25_responsive-design.spec.ts"
+    "specFile": "gen_responsive-design.spec.ts"
   },
   {
     "acId": "AC-RESP-003",
@@ -715,9 +715,9 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-RESP-003",
-    "specFile": "gen_25_responsive-design.spec.ts"
+    "specFile": "gen_responsive-design.spec.ts"
   },
   {
     "acId": "AC-RESP-004",
@@ -730,9 +730,9 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-RESP-004",
-    "specFile": "gen_25_responsive-design.spec.ts"
+    "specFile": "gen_responsive-design.spec.ts"
   },
   {
     "acId": "AC-ACC-001",
@@ -745,9 +745,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ACC-001",
-    "specFile": "gen_26_accessibility.spec.ts"
+    "specFile": "gen_accessibility.spec.ts"
   },
   {
     "acId": "AC-ACC-002",
@@ -760,9 +760,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ACC-002",
-    "specFile": "gen_26_accessibility.spec.ts"
+    "specFile": "gen_accessibility.spec.ts"
   },
   {
     "acId": "AC-ACC-003",
@@ -775,9 +775,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ACC-003",
-    "specFile": "gen_26_accessibility.spec.ts"
+    "specFile": "gen_accessibility.spec.ts"
   },
   {
     "acId": "AC-ACC-004",
@@ -790,9 +790,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ACC-004",
-    "specFile": "gen_26_accessibility.spec.ts"
+    "specFile": "gen_accessibility.spec.ts"
   },
   {
     "acId": "AC-ERR-001",
@@ -805,9 +805,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ERR-001",
-    "specFile": "gen_27_error-handling.spec.ts"
+    "specFile": "gen_error-handling.spec.ts"
   },
   {
     "acId": "AC-ERR-002",
@@ -820,9 +820,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ERR-002",
-    "specFile": "gen_27_error-handling.spec.ts"
+    "specFile": "gen_error-handling.spec.ts"
   },
   {
     "acId": "AC-ERR-003",
@@ -835,9 +835,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ERR-003",
-    "specFile": "gen_27_error-handling.spec.ts"
+    "specFile": "gen_error-handling.spec.ts"
   },
   {
     "acId": "AC-ERR-004",
@@ -850,9 +850,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-ERR-004",
-    "specFile": "gen_27_error-handling.spec.ts"
+    "specFile": "gen_error-handling.spec.ts"
   },
   {
     "acId": "AC-PERF-001",
@@ -865,9 +865,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-PERF-001",
-    "specFile": "gen_28_performance.spec.ts"
+    "specFile": "gen_performance.spec.ts"
   },
   {
     "acId": "AC-PERF-002",
@@ -880,9 +880,9 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-PERF-002",
-    "specFile": "gen_28_performance.spec.ts"
+    "specFile": "gen_performance.spec.ts"
   },
   {
     "acId": "AC-PERF-003",
@@ -894,9 +894,9 @@
       "@regression",
       "@api"
     ],
-    "status": "done",
-    "lastGenerated": "2026-11-30T07:36:59.690Z",
+    "status": "needs-human",
+    "lastGenerated": "2026-11-30T11:10:06.817Z",
     "manualCaseId": "AC-PERF-003",
-    "specFile": "gen_29_performance.spec.ts"
+    "specFile": "gen_performance.spec.ts"
   }
 ]

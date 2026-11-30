@@ -1,99 +1,200 @@
 {
-  "runId": "heal-2026-11-30T07:36:59.705Z",
-  "timestamp": "2026-11-30T07:36:59.705Z",
+  "runId": "heal-2026-11-30T11:10:06.827Z",
+  "timestamp": "2026-11-30T11:10:06.827Z",
   "summary": {
     "totalTests": 57,
-    "testsFixed": 46,
+    "testsFixed": 36,
     "testsSkipped": 0,
-    "healRate": "80.7%",
+    "healRate": "63.2%",
     "status": "completed"
   },
   "testsHealed": [
     {
-      "specFile": "gen_18_home-page-events-listing.spec.ts",
+      "specFile": "gen_home-page-events-listing.spec.ts",
       "failureCategory": "shared-locator-regression",
       "healerAction": "heal",
+      "seenInMemory": false,
       "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
-      "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "product-defect",
-      "healerAction": "escalate",
-      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
-      "testPasses": false,
-      "finalStatus": "needs-human"
-    },
-    {
-      "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "product-defect",
-      "healerAction": "escalate",
-      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
-      "testPasses": false,
-      "finalStatus": "needs-human"
-    },
-    {
-      "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "product-defect",
-      "healerAction": "escalate",
-      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
-      "testPasses": false,
-      "finalStatus": "needs-human"
-    },
-    {
-      "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "product-defect",
-      "healerAction": "escalate",
-      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
-      "testPasses": false,
-      "finalStatus": "needs-human"
-    },
-    {
-      "specFile": "gen_27_error-handling.spec.ts",
+      "specFile": "gen_home-page-events-listing.spec.ts",
       "failureCategory": "shared-locator-regression",
       "healerAction": "heal",
+      "seenInMemory": false,
       "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
-      "specFile": "gen_27_error-handling.spec.ts",
+      "specFile": "gen_home-page-events-listing.spec.ts",
       "failureCategory": "shared-locator-regression",
       "healerAction": "heal",
+      "seenInMemory": false,
       "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
-      "specFile": "gen_27_error-handling.spec.ts",
+      "specFile": "gen_home-page-events-listing.spec.ts",
       "failureCategory": "shared-locator-regression",
       "healerAction": "heal",
+      "seenInMemory": false,
       "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
-      "specFile": "gen_27_error-handling.spec.ts",
+      "specFile": "gen_home-page-events-listing.spec.ts",
       "failureCategory": "shared-locator-regression",
       "healerAction": "heal",
+      "seenInMemory": false,
       "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
-      "specFile": "gen_28_performance.spec.ts",
+      "specFile": "gen_booking-flow.spec.ts",
       "failureCategory": "test-script-bug",
       "healerAction": "heal",
-      "fixApplied": "Error: expect(received).toBeLessThan(expected)",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\"",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
-      "specFile": "gen_28_performance.spec.ts",
+      "specFile": "gen_booking-flow.spec.ts",
       "failureCategory": "test-script-bug",
       "healerAction": "heal",
-      "fixApplied": "Error: expect(received).toBeLessThan(expected)",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\"",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_booking-flow.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\"",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_booking-flow.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\"",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_booking-flow.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\"",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_accessibility.spec.ts",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "seenInMemory": false,
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_accessibility.spec.ts",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "seenInMemory": false,
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_accessibility.spec.ts",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "seenInMemory": false,
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_accessibility.spec.ts",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "seenInMemory": false,
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_error-handling.spec.ts",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "seenInMemory": false,
+      "fixApplied": "Test timeout of 30000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_error-handling.spec.ts",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "seenInMemory": false,
+      "fixApplied": "Test timeout of 30000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_error-handling.spec.ts",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "seenInMemory": false,
+      "fixApplied": "Test timeout of 30000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_error-handling.spec.ts",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "seenInMemory": false,
+      "fixApplied": "Test timeout of 30000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_performance.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.goto: Timeout 10000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_performance.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.goto: Timeout 10000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_performance.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: page.goto: Timeout 10000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     }
@@ -102,117 +203,117 @@
     {
       "acId": "POST--auth-register",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (7 passed)"
     },
     {
       "acId": "POST--auth-login",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (7 passed)"
     },
     {
       "acId": "GET--auth-me",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (7 passed)"
     },
     {
       "acId": "GET--bookings",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "POST--bookings",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "GET--bookings-ref--ref-",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "GET--bookings--id-",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "DELETE--bookings--id-",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "GET--events",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "POST--events",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "GET--events--id-",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "PUT--events--id-",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "DELETE--events--id-",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "GET--health",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (2 passed)"
     },
     {
       "acId": "GET--config",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (2 passed)"
     },
     {
       "acId": "AC-LOGIN-001",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (7 passed)"
     },
     {
       "acId": "AC-LOGIN-002",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (7 passed)"
     },
     {
       "acId": "AC-LOGIN-003",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (7 passed)"
     },
     {
       "acId": "AC-LOGIN-004",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (7 passed)"
     },
     {
       "acId": "AC-HOME-001",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-HOME-002",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-HOME-003",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-HOME-004",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-HOME-005",
@@ -222,52 +323,52 @@
     {
       "acId": "AC-EVENT-001",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "AC-EVENT-002",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "AC-EVENT-003",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "AC-EVENT-004",
       "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "AC-EVENT-005",
       "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "reason": "Passed live Playwright run (5 passed)"
     },
     {
       "acId": "AC-BOOK-001",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\""
     },
     {
       "acId": "AC-BOOK-002",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\""
     },
     {
       "acId": "AC-BOOK-003",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\""
     },
     {
       "acId": "AC-BOOK-004",
-      "status": "done",
-      "reason": "Passed live Playwright run (4 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\""
     },
     {
       "acId": "AC-BOOK-005",
-      "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] TimeoutError: page.waitForResponse: Timeout 10000ms exceeded while waiting for event \"response\""
     },
     {
       "acId": "AC-PROFILE-001",
@@ -372,17 +473,17 @@
     {
       "acId": "AC-PERF-001",
       "status": "needs-human",
-      "reason": "[test-script-bug] Error: expect(received).toBeLessThan(expected)"
+      "reason": "[test-script-bug] TimeoutError: page.goto: Timeout 10000ms exceeded."
     },
     {
       "acId": "AC-PERF-002",
       "status": "needs-human",
-      "reason": "[test-script-bug] Error: expect(received).toBeLessThan(expected)"
+      "reason": "[test-script-bug] TimeoutError: page.goto: Timeout 10000ms exceeded."
     },
     {
       "acId": "AC-PERF-003",
-      "status": "done",
-      "reason": "Passed live Playwright run (1 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] TimeoutError: page.goto: Timeout 10000ms exceeded."
     }
   ]
 }

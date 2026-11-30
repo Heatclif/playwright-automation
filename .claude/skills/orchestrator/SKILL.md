@@ -44,6 +44,8 @@ Use `.agents/skills/orchestrator/scripts/orchestrator.ps1` to invoke the orchest
 | `-MaxHealingAttempts` | `--maxAttempts` | Max healing attempts per test (default: `2`) | `-MaxHealingAttempts 2` |
 | `-RunPlaywright` | `--run-playwright` | Execute live Playwright tests (`true` \| `false`, default: `false`) | `-RunPlaywright true` |
 | `-PlaywrightScope` | `--playwright-scope` | Live test scope (`generated` \| `all`, default: `generated`) | `-PlaywrightScope generated` |
+| `-MaxDurationMs` | `--max-duration-ms` | Hard pipeline latency budget in ms (default: `300000`) | `-MaxDurationMs 300000` |
+| `-MaxTokens` | `--max-tokens` | Hard token expenditure budget (default: `100000`) | `-MaxTokens 100000` |
 | `-StatePath` | `--statePath` | Path to persist orchestrator state | `-StatePath artifacts/outputs/sprint1/orchestrator-state.json` |
 
 **Usage example (PowerShell from playwright-automation/):**
