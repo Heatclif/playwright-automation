@@ -225,8 +225,8 @@ Return ONLY a valid JSON object with this structure:
 
 ## Delegation Map
 
-- **Delegates to**: `@planner`, `@generator`, `@reviewer`, `@healer` (specialist agents)
-- **Consults**: `.claude/skills/` for `workflow-router`, `failure-analysis`, and `git-commit` wrappers
+- **Delegates to**: `@planner`, `@generator`, `@reviewer`, `@healer`, `@rca` (specialist agents)
+- **Consults**: `.claude/skills/` for `workflow-router`, `rca-clustering`, `failure-analysis`, and `git-commit` wrappers
 - **Reports to**: Team member C (Orchestration Lead) and `plan.md` exit checkpoint
 
 ## Example Invocations

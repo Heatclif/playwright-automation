@@ -80,6 +80,7 @@ interface CliConfig {
   writeSpecs: boolean;
   runPlaywright: boolean;
   playwrightScope: 'generated' | 'all';
+  phase: 'triage' | 'final';
   failuresPath: string;
 }
 
@@ -170,6 +171,7 @@ function parseCliArgs(argv: string[]): CliConfig {
     writeSpecs: opts.get('write-specs') !== 'false',
     runPlaywright: opts.get('run-playwright') === 'true',
     playwrightScope: opts.get('playwright-scope') === 'all' ? 'all' : 'generated',
+    phase: opts.get('phase') === 'triage' ? 'triage' : 'final',
     failuresPath: path.resolve(
       PROJECT_ROOT,
       opts.get('failures') || path.join(sprintOutputsDir, 'review-findings.json')
@@ -229,7 +231,7 @@ function loadAndNormalizeRtm(rtmPath: string): RtmEntry[] {
 // ============================================================
 
 interface RoutingDecision {
-  nextStage: 'planner' | 'review-manuals' | 'review-heal' | 'heal-loop' | 'exit' | 'continue';
+  nextStage: 'planner' | 'review-manuals' | 'review-heal' | 'heal-loop' | 'rca' | 'exit' | 'continue';
   mode: 'manual' | 'both' | 'specs';
   loop: boolean;
   maxIterationsRemaining: number;
@@ -293,6 +295,33 @@ function evaluateWorkflowRouter(
       loop: cfg.loop,
       maxIterationsRemaining,
       reason: 'All RTM entries are automated-generated; transitioning to review-heal.'
+    };
+  }
+
+  if (rtm.some(e => e.status === 'needs-human')) {
+    const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
+    const rcaPath = path.join(sprintOutputsDir, 'rca-report.json');
+    const resultsPath = path.join(sprintOutputsDir, 'playwright-results.json');
+    const rcaDone =
+      fs.existsSync(rcaPath) &&
+      (!fs.existsSync(resultsPath) || fs.statSync(rcaPath).mtimeMs >= fs.statSync(resultsPath).mtimeMs);
+
+    if (rcaDone) {
+      return {
+        nextStage: 'exit',
+        mode: cfg.mode,
+        loop: false,
+        maxIterationsRemaining,
+        reason: 'RCA complete; unresolved needs-human defects escalated in rca-report.md.'
+      };
+    }
+
+    return {
+      nextStage: 'rca',
+      mode: cfg.mode,
+      loop: false,
+      maxIterationsRemaining,
+      reason: 'RTM contains unresolved needs-human entries; routing to RCA defect clustering.'
     };
   }
 
@@ -1075,7 +1104,8 @@ function collectSpecResults(
         entry.passed++;
       } else if (last.status !== 'skipped') {
         entry.failed++;
-        const msg = last.error?.message || last.errors?.[0]?.message || `${spec.title} failed (${last.status})`;
+        const rawMsg = last.error?.message || last.errors?.[0]?.message || `${spec.title} failed (${last.status})`;
+        const msg = rawMsg.replace(/\x1b\[[0-9;]*m/g, '');
         entry.errors.push(String(msg).split('\n')[0].slice(0, 220));
       }
     }
@@ -1122,6 +1152,7 @@ async function runHealerStage(cfg: CliConfig) {
   // Live Playwright execution (when --run-playwright true)
   let playwrightExecuted = false;
   const specResultsMap = new Map<string, { passed: number; failed: number; errors: string[] }>();
+  const triageBySpec = new Map<string, { category: string; healerAction: string }>();
 
   if (cfg.runPlaywright) {
     if (!hasEnvCredentials()) {
@@ -1174,11 +1205,24 @@ async function runHealerStage(cfg: CliConfig) {
         for (const rootSuite of report.suites || []) {
           collectSpecResults(rootSuite, specResultsMap);
         }
+        const hasLiveFailures = [...specResultsMap.values()].some(s => s.failed > 0);
+        if (hasLiveFailures) {
+          const triageSummary = await runRcaStage(cfg, 'triage');
+          const triageReport = readJsonSafe<{ clusters?: any[] }>(triageSummary.outJsonPath, {});
+          for (const cluster of triageReport.clusters || []) {
+            for (const sf of cluster.affectedSpecs || []) {
+              triageBySpec.set(sf, {
+                category: cluster.category || 'script',
+                healerAction: cluster.healerAction || 'heal'
+              });
+            }
+          }
+        }
       }
     }
   }
 
-  // Update RTM from reviewer findings + live Playwright execution results
+  // Update RTM from reviewer findings + triage RCA + live Playwright execution results
   const filesWithFindings = new Set(findings.map(f => f.file));
   for (const entry of rtm) {
     if (entry.specFile && filesWithFindings.has(entry.specFile)) {
@@ -1196,19 +1240,21 @@ async function runHealerStage(cfg: CliConfig) {
           rtmUpdates.push({ acId: entry.acId, status: 'done', reason: `Passed live Playwright run (${stats.passed} passed)` });
         } else if (stats.failed > 0) {
           const errMsg = stats.errors[0] || 'Live Playwright test failed';
-          const cat = classifyErrorText(errMsg);
-          if (cat === 'environment') {
+          const triage = triageBySpec.get(entry.specFile);
+          const cat = triage?.category || classifyErrorText(errMsg);
+          if (triage?.healerAction === 'skip' || cat === 'infra-flake' || cat === 'environment') {
             testsSkipped++;
           } else {
             entry.status = 'needs-human';
             testsHealed.push({
               specFile: entry.specFile,
               failureCategory: cat,
+              healerAction: triage?.healerAction || 'heal',
               fixApplied: errMsg,
               testPasses: false,
               finalStatus: 'needs-human'
             });
-            rtmUpdates.push({ acId: entry.acId, status: 'needs-human', reason: errMsg });
+            rtmUpdates.push({ acId: entry.acId, status: 'needs-human', reason: `[${cat}] ${errMsg}` });
           }
         }
       }
@@ -1249,6 +1295,50 @@ async function runHealerStage(cfg: CliConfig) {
 }
 
 // ============================================================
+// Stage 5: RCA — Cross-Suite Defect Clustering (@rca / @rca-clustering)
+// ============================================================
+
+async function runRcaStage(cfg: CliConfig, phase: 'triage' | 'final' = cfg.phase) {
+  const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
+  const resultsPath = path.join(sprintOutputsDir, 'playwright-results.json');
+  const healerPath = path.join(sprintOutputsDir, 'healer-analysis.json');
+  const outJsonPath = path.join(sprintOutputsDir, 'rca-report.json');
+  const outMdPath = path.join(sprintOutputsDir, 'rca-report.md');
+  const scriptPath = path.join(PROJECT_ROOT, '.claude', 'skills', 'rca-clustering', 'scripts', 'cluster-failures.mjs');
+
+  if (!fs.existsSync(resultsPath)) {
+    console.log(`  [RCA] Skipped: no playwright-results.json found at ${resultsPath}`);
+    return {
+      status: 'skipped' as const,
+      phase,
+      totalClusters: 0,
+      healableClusters: 0,
+      escalatedClusters: 0,
+      outJsonPath,
+      outMdPath
+    };
+  }
+
+  execSync(
+    `node "${scriptPath}" --results "${resultsPath}" --rtm "${cfg.rtmPath}" --healer "${healerPath}" --phase ${phase} --out-json "${outJsonPath}" --out-md "${outMdPath}"`,
+    { cwd: PROJECT_ROOT, stdio: 'inherit' }
+  );
+
+  const report = readJsonSafe<any>(outJsonPath, { summary: {} });
+  return {
+    status: 'completed' as const,
+    phase,
+    totalFailedTests: report.summary?.totalFailedTests || 0,
+    totalClusters: report.summary?.totalClusters || 0,
+    healableClusters: report.summary?.healableClusters || 0,
+    escalatedClusters: report.summary?.escalatedClusters || 0,
+    skippedClusters: report.summary?.skippedClusters || 0,
+    outJsonPath,
+    outMdPath
+  };
+}
+
+// ============================================================
 // Pipeline Execution & Reporting
 // ============================================================
 
@@ -1267,6 +1357,7 @@ async function runFullPipeline(cfg: CliConfig) {
   let generatorResult: any = null;
   let reviewResult: any = null;
   let healerResult: any = null;
+  let rcaResult: any = null;
 
   while (iteration < maxIter) {
     iteration++;
@@ -1319,6 +1410,13 @@ async function runFullPipeline(cfg: CliConfig) {
     console.log('─ PHASE 5: HEALER ─');
     healerResult = await runHealerStage(cfg);
 
+    if (healerResult.needsHuman > 0) {
+      console.log('─ PHASE 6: RCA (FINAL DEFECT CLUSTERING) ─');
+      rcaResult = await runRcaStage(cfg, 'final');
+    } else {
+      rcaResult = { status: 'skipped', phase: 'final', totalClusters: 0, healableClusters: 0, escalatedClusters: 0 };
+    }
+
     if (!cfg.loop || meetsQualityGate(reviewResult.passRate, cfg.qualityGate)) {
       break;
     }
@@ -1339,10 +1437,12 @@ async function runFullPipeline(cfg: CliConfig) {
     generator: generatorResult,
     review: reviewResult,
     healer: healerResult,
+    rca: rcaResult,
     summary: {
       totalTests: generatorResult?.specsGenerated || 0,
       reviewPassRate: reviewResult?.passRate || 'N/A',
       healRate: healerResult?.healRate || 'N/A',
+      rcaClusters: rcaResult?.totalClusters || 0,
       overallStatus
     },
     outputs: {
@@ -1367,6 +1467,7 @@ async function runFullPipeline(cfg: CliConfig) {
     `- **Generator:** ${generatorResult?.status} (${generatorResult?.specsGenerated || 0} specs: ${generatorResult?.uiSpecsCount || 0} UI, ${generatorResult?.apiSpecsCount || 0} API; ${generatorResult?.manualCasesWritten || 0} manual cases)`,
     `- **Review:** ${reviewResult?.status} (${reviewResult?.passed || 0}/${reviewResult?.totalSpecs || 0} passed — ${reviewResult?.passRate || 'N/A'})`,
     `- **Healer:** ${healerResult?.status} (fixed=${healerResult?.testsFixed || 0}, needs-human=${healerResult?.needsHuman || 0}, skipped=${healerResult?.testsSkipped || 0})`,
+    `- **RCA:** ${rcaResult?.status} (clusters=${rcaResult?.totalClusters || 0}, heal=${rcaResult?.healableClusters || 0}, escalate=${rcaResult?.escalatedClusters || 0})`,
     '',
     '## Outputs',
     `- Specs Directory: \`${cfg.specsDir}\``,
@@ -1381,7 +1482,7 @@ async function runFullPipeline(cfg: CliConfig) {
 
 async function main() {
   const cfg = parseCliArgs(process.argv.slice(2));
-  const validStages = ['planner', 'planner-only', 'generator', 'review', 'heal', 'healer', 'manual-review', 'full', 'route'];
+  const validStages = ['planner', 'planner-only', 'generator', 'review', 'heal', 'healer', 'rca', 'manual-review', 'full', 'route'];
 
   if (!cfg.stage || !validStages.includes(cfg.stage)) {
     console.error(`Usage: npx tsx scripts/orchestrate.ts <${validStages.join('|')}> [options]`);
@@ -1464,6 +1565,18 @@ async function main() {
       workflow: 'heal',
       healer: healerResult,
       overallStatus: healerResult.needsHuman === 0 ? 'success' : 'partial'
+    });
+    return;
+  }
+
+  if (cfg.stage === 'rca') {
+    const rcaResult = await runRcaStage(cfg, cfg.phase);
+    writeJson(cfg.statePath, {
+      runId: `orchestrator-rca-${new Date().toISOString()}`,
+      timestamp: new Date().toISOString(),
+      workflow: 'rca',
+      rca: rcaResult,
+      overallStatus: rcaResult.status === 'completed' ? 'success' : 'partial'
     });
   }
 }

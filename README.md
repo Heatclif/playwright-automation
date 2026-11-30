@@ -320,12 +320,12 @@ The `mcp/allure-report` directory exposes an Allure MCP server used by the Claud
 
 ## Agentic QA Pipeline
 
-The repository includes an agentic QA pipeline (`@orchestrator`, `@planner`, `@generator`, `@reviewer`, `@healer` in `.claude/agents/`, with `.agents/` wrappers and `AGENTS.md` registry):
+The repository includes an agentic QA pipeline (`@orchestrator`, `@planner`, `@generator`, `@reviewer`, `@healer`, `@rca` in `.claude/agents/`, with `.agents/` and `.github/agents/` wrappers and `AGENTS.md` registry):
 
 - **Inputs:** `artifacts/inputs/requirements.md`, `artifacts/inputs/openapi.json`
 - **Cross-sprint RTM:** `artifacts/rtm/rtm.json`
-- **Sprint outputs:** `artifacts/outputs/sprint<N>/` (`orchestrator-state.json`, `summary-report.md`, `manual-cases.json`, `review-findings.json`, `healer-analysis.json`, `playwright-results.json`, `planner/`, `generator/`)
-- **Supported modes/stages:** `planner`, `planner-only`, `generator`, `review`, `heal`, `manual-review`, `full`, `route`
+- **Sprint outputs:** `artifacts/outputs/sprint<N>/` (`orchestrator-state.json`, `summary-report.md`, `manual-cases.json`, `review-findings.json`, `healer-analysis.json`, `rca-report.json`, `rca-report.md`, `playwright-results.json`, `planner/`, `generator/`)
+- **Supported modes/stages:** `planner`, `planner-only`, `generator`, `review`, `heal`, `rca`, `manual-review`, `full`, `route`
 
 Run the CLI pipeline (requires `.env` when `-RunPlaywright true` / `--run-playwright true` is enabled):
 

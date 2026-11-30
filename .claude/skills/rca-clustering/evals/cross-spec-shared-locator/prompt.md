@@ -1,0 +1,1 @@
+Run `cluster-failures.mjs` in `triage` phase on a `playwright-results.json` where 3 different specs fail with `TimeoutError: locator('nav >> text=My Bookings')` while 1 spec fails with an isolated assertion error.

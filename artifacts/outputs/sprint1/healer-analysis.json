@@ -1,74 +1,99 @@
 {
-  "runId": "heal-2026-11-30T06:35:25.732Z",
-  "timestamp": "2026-11-30T06:35:25.732Z",
+  "runId": "heal-2026-11-30T07:36:59.705Z",
+  "timestamp": "2026-11-30T07:36:59.705Z",
   "summary": {
     "totalTests": 57,
-    "testsFixed": 48,
+    "testsFixed": 46,
     "testsSkipped": 0,
-    "healRate": "84.2%",
+    "healRate": "80.7%",
     "status": "completed"
   },
   "testsHealed": [
     {
       "specFile": "gen_18_home-page-events-listing.spec.ts",
-      "failureCategory": "timeout",
-      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "script",
-      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "script",
-      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "script",
-      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_26_accessibility.spec.ts",
-      "failureCategory": "script",
-      "fixApplied": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m",
+      "failureCategory": "product-defect",
+      "healerAction": "escalate",
+      "fixApplied": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_27_error-handling.spec.ts",
-      "failureCategory": "timeout",
-      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_27_error-handling.spec.ts",
-      "failureCategory": "timeout",
-      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_27_error-handling.spec.ts",
-      "failureCategory": "timeout",
-      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "fixApplied": "Test timeout of 30000ms exceeded.",
       "testPasses": false,
       "finalStatus": "needs-human"
     },
     {
       "specFile": "gen_27_error-handling.spec.ts",
-      "failureCategory": "timeout",
-      "fixApplied": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+      "failureCategory": "shared-locator-regression",
+      "healerAction": "heal",
+      "fixApplied": "Test timeout of 30000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_28_performance.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "fixApplied": "Error: expect(received).toBeLessThan(expected)",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "specFile": "gen_28_performance.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "fixApplied": "Error: expect(received).toBeLessThan(expected)",
       "testPasses": false,
       "finalStatus": "needs-human"
     }
@@ -192,7 +217,7 @@
     {
       "acId": "AC-HOME-005",
       "status": "needs-human",
-      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-EVENT-001",
@@ -307,52 +332,52 @@
     {
       "acId": "AC-ACC-001",
       "status": "needs-human",
-      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+      "reason": "[product-defect] Error: expect(received).toBeGreaterThanOrEqual(expected)"
     },
     {
       "acId": "AC-ACC-002",
       "status": "needs-human",
-      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+      "reason": "[product-defect] Error: expect(received).toBeGreaterThanOrEqual(expected)"
     },
     {
       "acId": "AC-ACC-003",
       "status": "needs-human",
-      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+      "reason": "[product-defect] Error: expect(received).toBeGreaterThanOrEqual(expected)"
     },
     {
       "acId": "AC-ACC-004",
       "status": "needs-human",
-      "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+      "reason": "[product-defect] Error: expect(received).toBeGreaterThanOrEqual(expected)"
     },
     {
       "acId": "AC-ERR-001",
       "status": "needs-human",
-      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-ERR-002",
       "status": "needs-human",
-      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-ERR-003",
       "status": "needs-human",
-      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-ERR-004",
       "status": "needs-human",
-      "reason": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+      "reason": "[shared-locator-regression] Test timeout of 30000ms exceeded."
     },
     {
       "acId": "AC-PERF-001",
-      "status": "done",
-      "reason": "Passed live Playwright run (2 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] Error: expect(received).toBeLessThan(expected)"
     },
     {
       "acId": "AC-PERF-002",
-      "status": "done",
-      "reason": "Passed live Playwright run (2 passed)"
+      "status": "needs-human",
+      "reason": "[test-script-bug] Error: expect(received).toBeLessThan(expected)"
     },
     {
       "acId": "AC-PERF-003",

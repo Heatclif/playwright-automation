@@ -10,7 +10,7 @@
 #
 param(
   [Parameter(Mandatory=$true)]
-  [ValidateSet("planner", "generator", "review", "heal", "full", "manual-review", "planner-only", "route")]
+  [ValidateSet("planner", "generator", "review", "heal", "rca", "full", "manual-review", "planner-only", "route")]
   [string]$Workflow,
 
   [Parameter(Mandatory=$false)]
@@ -61,6 +61,10 @@ param(
   [string]$PlaywrightScope = "generated",
 
   [Parameter(Mandatory=$false)]
+  [ValidateSet("triage", "final")]
+  [string]$Phase = "final",
+
+  [Parameter(Mandatory=$false)]
   [string]$StatePath = "artifacts/outputs/sprint1/orchestrator-state.json"
 )
 
@@ -95,6 +99,7 @@ try {
     "--maxAttempts", $MaxHealingAttempts.ToString(),
     "--run-playwright", $RunPlaywright,
     "--playwright-scope", $PlaywrightScope,
+    "--phase", $Phase,
     "--statePath", $StatePath
   )
 

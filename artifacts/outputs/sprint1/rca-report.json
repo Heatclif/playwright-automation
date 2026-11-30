@@ -1,0 +1,119 @@
+{
+  "runId": "rca-2026-11-30T07:38:53.791Z",
+  "timestamp": "2026-11-30T07:38:53.792Z",
+  "phase": "final",
+  "summary": {
+    "totalFailedTests": 4,
+    "totalClusters": 3,
+    "healableClusters": 2,
+    "escalatedClusters": 1,
+    "skippedClusters": 0
+  },
+  "clusters": [
+    {
+      "clusterId": "RCA-001",
+      "category": "shared-locator-regression",
+      "healerAction": "heal",
+      "highestPriority": "P2",
+      "signature": "Test timeout of <MS> exceeded. :: Error: expect(locator).toBeVisible() failed",
+      "blastRadius": {
+        "failedTests": 2,
+        "affectedSpecsCount": 2,
+        "affectedACsCount": 5
+      },
+      "affectedSpecs": [
+        "gen_18_home-page-events-listing.spec.ts",
+        "gen_27_error-handling.spec.ts"
+      ],
+      "affectedACs": [
+        "AC-HOME-005",
+        "AC-ERR-001",
+        "AC-ERR-002",
+        "AC-ERR-003",
+        "AC-ERR-004"
+      ],
+      "evidence": [
+        {
+          "specFile": "gen_18_home-page-events-listing.spec.ts",
+          "testTitle": "AC-HOME-005: Pagination works correctly",
+          "status": "timedOut",
+          "message": "Test timeout of 30000ms exceeded. | Test timeout of 30000ms exceeded. | Test timeout of 30000ms exceeded. | Error: expect(locator).toBeVisible() failed",
+          "tracePath": "test-results/eventhub-ui-gen_18_home-pa-11b7d--Pagination-works-correctly-chromium/trace.zip",
+          "screenshotPath": "test-results/eventhub-ui-gen_18_home-pa-11b7d--Pagination-works-correctly-chromium/test-failed-1.png",
+          "errorContextPath": "test-results/eventhub-ui-gen_18_home-pa-11b7d--Pagination-works-correctly-chromium/error-context.md"
+        },
+        {
+          "specFile": "gen_27_error-handling.spec.ts",
+          "testTitle": "AC-ERR-002: Network error handling",
+          "status": "timedOut",
+          "message": "Test timeout of 30000ms exceeded. | Test timeout of 30000ms exceeded. | Test timeout of 30000ms exceeded. | Error: expect(locator).toBeVisible() failed",
+          "tracePath": "test-results/eventhub-ui-gen_27_error-h-d100a--002-Network-error-handling-chromium/trace.zip",
+          "screenshotPath": "test-results/eventhub-ui-gen_27_error-h-d100a--002-Network-error-handling-chromium/test-failed-1.png",
+          "errorContextPath": "test-results/eventhub-ui-gen_27_error-h-d100a--002-Network-error-handling-chromium/error-context.md"
+        }
+      ]
+    },
+    {
+      "clusterId": "RCA-002",
+      "category": "product-defect",
+      "healerAction": "escalate",
+      "highestPriority": "P2",
+      "signature": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
+      "blastRadius": {
+        "failedTests": 1,
+        "affectedSpecsCount": 1,
+        "affectedACsCount": 4
+      },
+      "affectedSpecs": [
+        "gen_26_accessibility.spec.ts"
+      ],
+      "affectedACs": [
+        "AC-ACC-001",
+        "AC-ACC-002",
+        "AC-ACC-003",
+        "AC-ACC-004"
+      ],
+      "evidence": [
+        {
+          "specFile": "gen_26_accessibility.spec.ts",
+          "testTitle": "AC-ACC-001: Color contrast meets WCAG AA",
+          "status": "failed",
+          "message": "Error: expect(received).toBeGreaterThanOrEqual(expected) |  | Expected: >= 4.5 | Received:    1.0450258243709754",
+          "tracePath": "test-results/eventhub-ui-gen_26_accessi-27527-olor-contrast-meets-WCAG-AA-chromium/trace.zip",
+          "screenshotPath": "test-results/eventhub-ui-gen_26_accessi-27527-olor-contrast-meets-WCAG-AA-chromium/test-failed-1.png",
+          "errorContextPath": "test-results/eventhub-ui-gen_26_accessi-27527-olor-contrast-meets-WCAG-AA-chromium/error-context.md"
+        }
+      ]
+    },
+    {
+      "clusterId": "RCA-003",
+      "category": "test-script-bug",
+      "healerAction": "heal",
+      "highestPriority": "P2",
+      "signature": "Error: expect(received).toBeLessThan(expected)",
+      "blastRadius": {
+        "failedTests": 1,
+        "affectedSpecsCount": 1,
+        "affectedACsCount": 2
+      },
+      "affectedSpecs": [
+        "gen_28_performance.spec.ts"
+      ],
+      "affectedACs": [
+        "AC-PERF-001",
+        "AC-PERF-002"
+      ],
+      "evidence": [
+        {
+          "specFile": "gen_28_performance.spec.ts",
+          "testTitle": "AC-PERF-001: Page load time under 3s",
+          "status": "failed",
+          "message": "Error: expect(received).toBeLessThan(expected) |  | Expected: < 3000 | Received:   3386",
+          "tracePath": "test-results/eventhub-ui-gen_28_perform-47ff3-001-Page-load-time-under-3s-chromium/trace.zip",
+          "screenshotPath": "test-results/eventhub-ui-gen_28_perform-47ff3-001-Page-load-time-under-3s-chromium/test-failed-1.png",
+          "errorContextPath": "test-results/eventhub-ui-gen_28_perform-47ff3-001-Page-load-time-under-3s-chromium/error-context.md"
+        }
+      ]
+    }
+  ]
+}

@@ -27,10 +27,13 @@ description: Central decision logic that routes the orchestrator to the correct 
 4. **If reviewer findings exist AND `healer.healRate < 80%`** → return `nextStage: "heal-loop"` (decrement `maxIterations`)
    - Healer success rate below threshold; enter healing loop with decremented iteration count.
 
-5. **If `maxIterations == 0`** → return `nextStage: "exit"` with partial status summary
+5. **If any RTM entry `status: "needs-human"`** → return `nextStage: "rca"`
+   - Unresolved failures remain after healing; cluster defects and produce `rca-report.json` / `rca-report.md`.
+
+6. **If `maxIterations == 0`** → return `nextStage: "exit"` with partial status summary
    - Maximum iterations reached; exit with reported gaps and status.
 
-6. **Else** → return `nextStage: "continue"` with current stage
+7. **Else** → return `nextStage: "continue"` with current stage
    - No routing decision needed; proceed with current stage logic.
 
 **Output JSON format:**
