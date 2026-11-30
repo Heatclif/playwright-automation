@@ -46,7 +46,7 @@ Flow in a spec: data layer -> builder -> `*Api` method -> assertions in the spec
 - **No browser for API tests**: `api/api-fixtures.ts` extends plain `@playwright/test` and has no UI login, so API specs never launch a browser. Don't import `ui/ui-fixtures.ts` in API specs (its `storageState` logs in through the UI for every test).
 - **Parallel workers**: CI runs with `workers: 1`. Locally, many workers creating events at once can make the backend return
   404 `Record not found` on `POST /events`; if that happens run with `--workers=1`.
-- Prefer unique data per test (`generateUniqueEvent`) since the backend is shared. Event dates in `api-test-data.ts` are generated with the `futureDate()` helper (N days from now, UTC), so they never go stale; do not hardcode dates.
+- Prefer unique data per test (`generateUniqueEvent`) since the backend is shared. Event dates in `api-test-data.ts` are generated with the exported `futureDate()` helper (N days from now, UTC; import it in specs that build events inline), so they never go stale; do not hardcode dates.
 
 ## Tags
 
