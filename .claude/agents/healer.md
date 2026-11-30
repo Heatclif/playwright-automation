@@ -114,10 +114,10 @@ Return ONLY a valid JSON object with this structure:
 
 ## Healing Process
 
-1. **Read** `review-findings.json` (and extract Allure failures via `@script-healer` if `allurePath` is provided).
+1. **Read** `review-findings.json` and `artifacts/memory.jsonl` (check prior `decision`, `rationale`, `attemptedFix`, and `notes` so you never repeat failed patches or re-attempt escalated product defects; extract Allure failures via `@script-healer` if `allurePath` is provided).
 2. **Classify & Patch** using `.claude/skills/script-healer/SKILL.md` and `failure-triage.md` (skipping network flakes `502`/`503`/`504`/`429`/`ECONNRESET`).
 3. **Re-run** affected specs via Playwright locally (up to `maxAttempts = 2`).
-4. **Update RTM**: Set `status: "done"` if passing, or `status: "needs-human"` if still failing after `maxAttempts`.
+4. **Update RTM & Memory**: Set `status: "done"` if passing, or `status: "needs-human"` if still failing after `maxAttempts`; append an entry to `artifacts/memory.jsonl` with `decision`, `rationale`, `attemptedFix`, and diagnostic `notes` for subsequent runs.
 5. **Output** JSON summary with `healRate`, `testsFixed`, `testsSkipped`, and `rtmUpdates` (leave modified files in working tree per `.ai_documentation/skill-shared-rules.md` Section 4).
 
 ---

@@ -209,7 +209,9 @@ function readJsonSafe<T>(filePath: string, fallback: T): T {
 
 function writeJson(filePath: string, data: unknown): void {
   ensureDir(path.dirname(filePath));
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+  const tmpPath = `${filePath}.tmp.${process.pid}.${Date.now()}`;
+  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2));
+  fs.renameSync(tmpPath, filePath);
 }
 
 interface MemoryEntry {
@@ -222,6 +224,9 @@ interface MemoryEntry {
   specFile?: string;
   failureCategory?: string;
   signature?: string;
+  decision?: string;
+  rationale?: string;
+  attemptedFix?: string;
   notes?: string;
 }
 
@@ -242,6 +247,38 @@ function loadMemory(memoryPath: string): MemoryEntry[] {
 function appendMemory(memoryPath: string, entry: MemoryEntry): void {
   ensureDir(path.dirname(memoryPath));
   fs.appendFileSync(memoryPath, JSON.stringify(entry) + '\n');
+}
+
+function appendMemoryIfChanged(memoryPath: string, entry: MemoryEntry): boolean {
+  if (entry.specFile && entry.failureCategory) {
+    const existing = loadMemory(memoryPath);
+    for (let i = existing.length - 1; i >= 0; i--) {
+      const m = existing[i];
+      if (
+        m.stage === entry.stage &&
+        m.specFile === entry.specFile &&
+        m.failureCategory === entry.failureCategory
+      ) {
+        if (
+          m.status === entry.status &&
+          m.signature === entry.signature &&
+          m.decision === entry.decision
+        ) {
+          return false;
+        }
+        break;
+      }
+    }
+  }
+  appendMemory(memoryPath, entry);
+  return true;
+}
+
+function matchesAcTitle(title: string, acId: string): boolean {
+  if (!title || !acId) return false;
+  if (title.startsWith(`${acId}:`) || title.startsWith(`${acId}-`)) return true;
+  const escaped = acId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^A-Za-z0-9_-])${escaped}([^A-Za-z0-9_-]|$)`).test(title);
 }
 
 function loadAndNormalizeRtm(rtmPath: string): RtmEntry[] {
@@ -818,24 +855,32 @@ async function runGeneratorStage(cfg: CliConfig, includeVariants = false) {
     }
 
     // Generate spec files if mode is 'specs' or 'both'
+    let specReady = cfg.mode !== 'manual';
     if (cfg.mode === 'specs' || cfg.mode === 'both') {
       // Guardrail: never overwrite existing spec files
       if (cfg.writeSpecs && !fs.existsSync(fullSpecPath)) {
-        const content = testType === 'api'
-          ? buildValidApiSpec(label, batch)
-          : buildValidUiSpec(label, batch);
-        fs.writeFileSync(fullSpecPath, content);
+        try {
+          const content = testType === 'api'
+            ? buildValidApiSpec(label, batch)
+            : buildValidUiSpec(label, batch);
+          fs.writeFileSync(fullSpecPath, content);
+        } catch (err: any) {
+          specReady = false;
+          console.warn(`  [Generator] Deferred ${specName} to @generator subagent: ${err?.message || err}`);
+        }
       }
-      generatedSpecs.push({ filePath: fullSpecPath, fileName: specName, testType });
+      if (specReady) {
+        generatedSpecs.push({ filePath: fullSpecPath, fileName: specName, testType });
+      }
     }
 
     // Update RTM entries
     for (const sc of batch) {
       const existing = rtmById.get(sc.id);
-      const nextStatus: RtmStatus = cfg.mode === 'manual' ? 'planned' : 'automated-generated';
+      const nextStatus: RtmStatus = !specReady ? 'planned' : 'automated-generated';
       if (existing) {
         existing.manualCaseId = sc.id;
-        if (cfg.mode !== 'manual') existing.specFile = specName;
+        if (specReady) existing.specFile = specName;
         if (existing.status === 'planned' || existing.status === 'manual-reviewed') {
           existing.status = nextStatus;
         }
@@ -849,7 +894,7 @@ async function runGeneratorStage(cfg: CliConfig, includeVariants = false) {
           priority: sc.priority,
           tags: sc.tags,
           manualCaseId: sc.id,
-          ...(cfg.mode !== 'manual' ? { specFile: specName } : {}),
+          ...(specReady ? { specFile: specName } : {}),
           status: nextStatus,
           lastGenerated: now
         };
@@ -1148,26 +1193,37 @@ function classifyErrorText(errText: string): string {
   return 'script';
 }
 
+interface SpecRunStats {
+  passed: number;
+  failed: number;
+  errors: string[];
+  tests: Array<{ title: string; passed: boolean; error?: string }>;
+}
+
 function collectSpecResults(
   suite: any,
-  map: Map<string, { passed: number; failed: number; errors: string[] }>
+  map: Map<string, SpecRunStats>
 ): void {
   if (!suite || typeof suite !== 'object') return;
   for (const spec of suite.specs || []) {
     const file = path.basename(spec.file || suite.file || '');
     if (!file) continue;
-    const entry = map.get(file) || { passed: 0, failed: 0, errors: [] };
+    const entry = map.get(file) || { passed: 0, failed: 0, errors: [], tests: [] };
     for (const t of spec.tests || []) {
       const results = t.results || [];
       const last = results[results.length - 1];
       if (!last) continue;
+      const title = String(spec.title || t.title || '');
       if (last.status === 'passed' || last.status === 'expected') {
         entry.passed++;
+        entry.tests.push({ title, passed: true });
       } else if (last.status !== 'skipped') {
         entry.failed++;
         const rawMsg = last.error?.message || last.errors?.[0]?.message || `${spec.title} failed (${last.status})`;
         const msg = rawMsg.replace(/\x1b\[[0-9;]*m/g, '');
-        entry.errors.push(String(msg).split('\n')[0].slice(0, 220));
+        const cleanMsg = String(msg).split('\n')[0].slice(0, 220);
+        entry.errors.push(cleanMsg);
+        entry.tests.push({ title, passed: false, error: cleanMsg });
       }
     }
     map.set(file, entry);
@@ -1177,7 +1233,7 @@ function collectSpecResults(
   }
 }
 
-async function runHealerStage(cfg: CliConfig) {
+async function runHealerStage(cfg: CliConfig, pipelineStart = Date.now()) {
   const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
   const outputPath = path.join(sprintOutputsDir, 'healer-analysis.json');
   const playwrightResultsPath = path.join(sprintOutputsDir, 'playwright-results.json');
@@ -1212,7 +1268,7 @@ async function runHealerStage(cfg: CliConfig) {
 
   // Live Playwright execution (when --run-playwright true)
   let playwrightExecuted = false;
-  const specResultsMap = new Map<string, { passed: number; failed: number; errors: string[] }>();
+  const specResultsMap = new Map<string, SpecRunStats>();
   const triageBySpec = new Map<string, { category: string; healerAction: string }>();
 
   if (cfg.runPlaywright) {
@@ -1247,16 +1303,24 @@ async function runHealerStage(cfg: CliConfig) {
 
     if (targets.length > 0) {
       ensureDir(path.dirname(playwrightResultsPath));
+      if (fs.existsSync(playwrightResultsPath)) {
+        fs.unlinkSync(playwrightResultsPath);
+      }
       const ignoreArg = cfg.playwrightScope === 'all' ? ' --test-ignore="**/failing-demo.spec.ts"' : '';
       const cmd = `npx playwright test --project=chromium ${targets.join(' ')}${ignoreArg} --reporter=json`;
-      console.log(`  [Healer] Executing live Playwright (${cfg.playwrightScope}: ${targets.length} target(s))...`);
+      const remainingMs = Math.max(1000, cfg.maxDurationMs - (Date.now() - pipelineStart));
+      console.log(`  [Healer] Executing live Playwright (${cfg.playwrightScope}: ${targets.length} target(s), timeout=${remainingMs}ms)...`);
       try {
         execSync(cmd, {
           cwd: PLAYWRIGHT_DIR,
           stdio: 'pipe',
+          timeout: remainingMs,
           env: { ...process.env, PLAYWRIGHT_JSON_OUTPUT_NAME: playwrightResultsPath }
         });
-      } catch {
+      } catch (err: any) {
+        if (err?.killed || err?.signal === 'SIGTERM' || err?.code === 'ETIMEDOUT') {
+          console.warn(`  [Healer] Playwright execution hit latency budget (${remainingMs}ms) and was terminated.`);
+        }
         // Non-zero exit expected if any spec fails; JSON report still captures per-spec outcomes
       }
 
@@ -1285,11 +1349,13 @@ async function runHealerStage(cfg: CliConfig) {
 
   // Update RTM from reviewer findings + triage RCA + live Playwright execution results
   const priorMemory = loadMemory(cfg.memoryPath);
-  const priorFailedKeys = new Set(
-    priorMemory
-      .filter(m => m.status === 'needs-human' && m.specFile && m.failureCategory)
-      .map(m => `${m.specFile}::${m.failureCategory}`)
-  );
+  const priorByKey = new Map<string, MemoryEntry>();
+  for (const m of priorMemory) {
+    if (m.status === 'needs-human' && m.specFile && m.failureCategory) {
+      priorByKey.set(`${m.specFile}::${m.failureCategory}`, m);
+    }
+  }
+  const priorFailedKeys = new Set(priorByKey.keys());
 
   const filesWithFindings = new Set(findings.map(f => f.file));
   for (const entry of rtm) {
@@ -1302,12 +1368,27 @@ async function runHealerStage(cfg: CliConfig) {
     if (playwrightExecuted && entry.specFile) {
       const stats = specResultsMap.get(entry.specFile);
       if (stats) {
-        if (stats.failed === 0 && stats.passed > 0) {
+        const matchingTests = stats.tests.filter(t => matchesAcTitle(t.title, entry.acId));
+        const acFailed = matchingTests.length > 0
+          ? matchingTests.some(t => !t.passed)
+          : stats.failed > 0;
+        const acPassed = matchingTests.length > 0
+          ? matchingTests.every(t => t.passed)
+          : (stats.failed === 0 && stats.passed > 0);
+
+        if (acPassed) {
           entry.status = 'done';
           testsFixed++;
-          rtmUpdates.push({ acId: entry.acId, status: 'done', reason: `Passed live Playwright run (${stats.passed} passed)` });
-        } else if (stats.failed > 0) {
-          const errMsg = stats.errors[0] || 'Live Playwright test failed';
+          rtmUpdates.push({
+            acId: entry.acId,
+            status: 'done',
+            reason: matchingTests.length > 0
+              ? `Passed live Playwright test (${matchingTests[0].title})`
+              : `Passed live Playwright run (${stats.passed} passed)`
+          });
+        } else if (acFailed) {
+          const failedMatch = matchingTests.find(t => !t.passed);
+          const errMsg = failedMatch?.error || stats.errors[0] || 'Live Playwright test failed';
           const triage = triageBySpec.get(entry.specFile);
           const cat = triage?.category || classifyErrorText(errMsg);
           const seenInMemory = priorFailedKeys.has(`${entry.specFile}::${cat}`);
@@ -1316,6 +1397,7 @@ async function runHealerStage(cfg: CliConfig) {
           } else {
             entry.status = 'needs-human';
             testsHealed.push({
+              acId: entry.acId,
               specFile: entry.specFile,
               failureCategory: cat,
               healerAction: triage?.healerAction || 'heal',
@@ -1334,8 +1416,22 @@ async function runHealerStage(cfg: CliConfig) {
   }
   writeJson(cfg.rtmPath, rtm);
 
+  const recordedSpecKeys = new Set<string>();
   for (const th of testsHealed) {
-    appendMemory(cfg.memoryPath, {
+    const memKey = `${th.specFile}::${th.failureCategory}`;
+    if (recordedSpecKeys.has(memKey)) continue;
+    recordedSpecKeys.add(memKey);
+
+    const prior = priorByKey.get(memKey);
+    const decision = th.healerAction || (th.failureCategory === 'product-defect' ? 'escalate' : 'heal');
+    const rationale =
+      decision === 'escalate'
+        ? `Classified as ${th.failureCategory}; escalate rather than weakening test assertions (shared rule 3).`
+        : th.seenInMemory
+          ? `Recurring ${th.failureCategory} already seen in prior memory (${prior?.timestamp || 'earlier run'}); avoid repeating failed fix.`
+          : `First observed ${th.failureCategory} in live Playwright run; eligible for targeted @healer patch.`;
+
+    appendMemoryIfChanged(cfg.memoryPath, {
       timestamp: now,
       runId: `heal-${now}`,
       sprint: cfg.sprint,
@@ -1344,7 +1440,11 @@ async function runHealerStage(cfg: CliConfig) {
       durationMs: 0,
       specFile: th.specFile,
       failureCategory: th.failureCategory,
-      signature: th.fixApplied
+      signature: th.fixApplied,
+      decision,
+      rationale,
+      attemptedFix: prior?.attemptedFix || 'none (automated triage only; awaiting @healer patch)',
+      notes: prior?.notes || `RCA triage action=${decision}; inspect test-results error-context.md for ${th.specFile}.`
     });
   }
 
@@ -1406,11 +1506,30 @@ async function runRcaStage(cfg: CliConfig, phase: 'triage' | 'final' = cfg.phase
   }
 
   execSync(
-    `node "${scriptPath}" --results "${resultsPath}" --rtm "${cfg.rtmPath}" --healer "${healerPath}" --phase ${phase} --out-json "${outJsonPath}" --out-md "${outMdPath}"`,
+    `node "${scriptPath}" --results "${resultsPath}" --rtm "${cfg.rtmPath}" --healer "${healerPath}" --memory "${cfg.memoryPath}" --phase ${phase} --out-json "${outJsonPath}" --out-md "${outMdPath}"`,
     { cwd: PROJECT_ROOT, stdio: 'inherit' }
   );
 
-  const report = readJsonSafe<any>(outJsonPath, { summary: {} });
+  const report = readJsonSafe<any>(outJsonPath, { summary: {}, clusters: [] });
+  if (phase === 'final' && Array.isArray(report.clusters)) {
+    const now = new Date().toISOString();
+    for (const c of report.clusters) {
+      appendMemoryIfChanged(cfg.memoryPath, {
+        timestamp: now,
+        runId: report.runId || `rca-${now}`,
+        sprint: cfg.sprint,
+        stage: 'rca',
+        status: c.healerAction === 'escalate' ? 'escalated' : 'clustered',
+        durationMs: 0,
+        specFile: (c.affectedSpecs || []).join(', '),
+        failureCategory: c.category,
+        signature: c.signature,
+        decision: c.healerAction,
+        rationale: `${c.clusterId} (${c.memoryStatus || 'new-regression'}): ${c.blastRadius?.failedTests || 0} test(s) across ${(c.affectedSpecs || []).length} spec(s).`,
+        notes: `ACs: ${(c.affectedACs || []).join(', ') || 'none'}`
+      });
+    }
+  }
   return {
     status: 'completed' as const,
     phase,
@@ -1521,13 +1640,16 @@ async function runFullPipeline(cfg: CliConfig) {
     if (!checkGuardrails('healer')) break;
     console.log('─ PHASE 5: HEALER ─');
     t0 = Date.now();
-    healerResult = { ...(await runHealerStage(cfg)), durationMs: Date.now() - t0 };
+    healerResult = { ...(await runHealerStage(cfg, pipelineStart)), durationMs: Date.now() - t0 };
 
-    if (healerResult.needsHuman > 0 && checkGuardrails('rca')) {
+    if (cfg.runPlaywright && healerResult.needsHuman > 0 && checkGuardrails('rca')) {
       console.log('─ PHASE 6: RCA (FINAL DEFECT CLUSTERING) ─');
       t0 = Date.now();
       rcaResult = { ...(await runRcaStage(cfg, 'final')), durationMs: Date.now() - t0 };
     } else if (!rcaResult) {
+      if (!cfg.runPlaywright) {
+        console.log('─ PHASE 6: RCA (SKIPPED — --run-playwright false, avoiding stale results) ─');
+      }
       rcaResult = { status: 'skipped', phase: 'final', totalClusters: 0, healableClusters: 0, escalatedClusters: 0, durationMs: 0 };
     }
 

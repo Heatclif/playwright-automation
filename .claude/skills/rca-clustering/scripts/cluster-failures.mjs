@@ -110,37 +110,87 @@ function collectFailures(suite, out) {
   }
 }
 
+function matchesAcTitle(title, acId) {
+  if (!title || !acId) return false;
+  if (title.startsWith(`${acId}:`) || title.startsWith(`${acId}-`)) return true;
+  const escaped = acId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^A-Za-z0-9_-])${escaped}([^A-Za-z0-9_-]|$)`).test(title);
+}
+
+function readMemorySafe(memoryPath) {
+  try {
+    if (!memoryPath || !fs.existsSync(memoryPath)) return [];
+    const lines = fs.readFileSync(memoryPath, 'utf-8').split(/\r?\n/).filter(Boolean);
+    const entries = [];
+    for (const line of lines) {
+      try {
+        entries.push(JSON.parse(line));
+      } catch {
+        // skip malformed line
+      }
+    }
+    return entries;
+  } catch {
+    return [];
+  }
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   const resultsPath = opts.results;
   const rtmPath = opts.rtm;
   const healerPath = opts.healer;
+  const memoryPath = opts.memory;
   const phase = opts.phase === 'triage' ? 'triage' : 'final';
   const outJsonPath = opts['out-json'] || 'rca-report.json';
   const outMdPath = opts['out-md'] || 'rca-report.md';
 
   if (!resultsPath) {
-    console.error('Usage: cluster-failures.mjs --results <playwright-results.json> [--rtm <rtm.json>] [--healer <healer-analysis.json>] [--phase triage|final] [--out-json <path>] [--out-md <path>]');
+    console.error('Usage: cluster-failures.mjs --results <playwright-results.json> [--rtm <rtm.json>] [--healer <healer-analysis.json>] [--memory <memory.jsonl>] [--phase triage|final] [--out-json <path>] [--out-md <path>]');
     process.exit(1);
   }
 
   const results = readJsonSafe(resultsPath, { suites: [] });
   const rtm = readJsonSafe(rtmPath, []);
   const healer = readJsonSafe(healerPath, { rtmUpdates: [] });
+  const memory = readMemorySafe(memoryPath);
+
+  const memoryBySpecCat = new Map();
+  const memoryBySig = new Map();
+  for (const m of memory) {
+    if (m.specFile && m.failureCategory) {
+      memoryBySpecCat.set(`${m.specFile}::${m.failureCategory}`, m);
+    }
+    if (m.signature) {
+      memoryBySig.set(normalizeSignature(m.signature), m);
+    }
+  }
 
   const rawFailures = [];
   for (const rootSuite of results.suites || []) {
     collectFailures(rootSuite, rawFailures);
   }
 
-  // In final phase, exclude specs that Healer marked done
-  const healedDoneSpecs = new Set();
-  if (phase === 'final') {
-    for (const entry of rtm) {
-      if (entry.status === 'done' && entry.specFile) healedDoneSpecs.add(entry.specFile);
-    }
+  // In final phase, exclude failures whose matching AC (or entire spec) is marked done
+  const rtmBySpec = new Map();
+  for (const entry of rtm) {
+    if (!entry.specFile) continue;
+    const list = rtmBySpec.get(entry.specFile) || [];
+    list.push(entry);
+    rtmBySpec.set(entry.specFile, list);
   }
-  const activeFailures = rawFailures.filter(f => !healedDoneSpecs.has(f.specFile));
+
+  const activeFailures = phase !== 'final'
+    ? rawFailures
+    : rawFailures.filter(f => {
+        const specEntries = rtmBySpec.get(f.specFile) || [];
+        if (specEntries.length === 0) return true;
+        const matched = specEntries.filter(e => matchesAcTitle(f.testTitle, e.acId));
+        if (matched.length > 0) {
+          return matched.some(e => e.status !== 'done');
+        }
+        return specEntries.some(e => e.status !== 'done');
+      });
 
   // Group by normalized signature
   const groups = new Map();
@@ -150,9 +200,6 @@ function main() {
     list.push(f);
     groups.set(key, list);
   }
-
-  // Build RTM lookup by specFile
-  const rtmBySpec = new Map();
   for (const entry of rtm) {
     if (!entry.specFile) continue;
     const list = rtmBySpec.get(entry.specFile) || [];
@@ -166,8 +213,11 @@ function main() {
     const affectedSpecs = [...new Set(items.map(i => i.specFile))];
     const affectedACs = [];
     let highestPriority = 'P2';
-    for (const sf of affectedSpecs) {
-      for (const r of rtmBySpec.get(sf) || []) {
+    for (const item of items) {
+      const specEntries = rtmBySpec.get(item.specFile) || [];
+      const matched = specEntries.filter(r => matchesAcTitle(item.testTitle, r.acId));
+      const chosen = matched.length > 0 ? matched : specEntries;
+      for (const r of chosen) {
         affectedACs.push(r.acId);
         if (r.priority === 'P1') highestPriority = 'P1';
       }
@@ -178,11 +228,35 @@ function main() {
       affectedSpecs.length
     );
 
+    let priorMatch = null;
+    for (const sf of affectedSpecs) {
+      const hit = memoryBySpecCat.get(`${sf}::${category}`);
+      if (hit) {
+        priorMatch = hit;
+        break;
+      }
+    }
+    if (!priorMatch) {
+      priorMatch = memoryBySig.get(normalizeSignature(signature)) || null;
+    }
+
     clusters.push({
       clusterId: `RCA-${String(clusterIdx++).padStart(3, '0')}`,
       category,
       healerAction,
       highestPriority,
+      memoryStatus: priorMatch ? 'known-recurring' : 'new-regression',
+      ...(priorMatch
+        ? {
+            priorContext: {
+              timestamp: priorMatch.timestamp,
+              decision: priorMatch.decision || priorMatch.status,
+              rationale: priorMatch.rationale || '',
+              attemptedFix: priorMatch.attemptedFix || '',
+              notes: priorMatch.notes || ''
+            }
+          }
+        : {}),
       signature,
       blastRadius: {
         failedTests: items.length,
@@ -239,11 +313,15 @@ function main() {
   ];
 
   for (const c of clusters) {
-    mdLines.push(`## ${c.clusterId}: ${c.category} [${c.highestPriority}] -> \`${c.healerAction}\``);
+    mdLines.push(`## ${c.clusterId}: ${c.category} [${c.highestPriority}] (${c.memoryStatus}) -> \`${c.healerAction}\``);
     mdLines.push(`- **Signature:** \`${c.signature}\``);
     mdLines.push(`- **Blast Radius:** ${c.blastRadius.failedTests} test(s), ${c.blastRadius.affectedSpecsCount} spec(s), ${c.blastRadius.affectedACsCount} AC(s)`);
     mdLines.push(`- **Specs:** ${c.affectedSpecs.join(', ')}`);
     if (c.affectedACs.length > 0) mdLines.push(`- **ACs:** ${c.affectedACs.join(', ')}`);
+    if (c.priorContext) {
+      mdLines.push(`- **Prior Memory (${c.priorContext.timestamp}):** decision=\`${c.priorContext.decision}\`${c.priorContext.rationale ? ` — ${c.priorContext.rationale}` : ''}`);
+      if (c.priorContext.notes) mdLines.push(`- **Prior Notes:** ${c.priorContext.notes}`);
+    }
     for (const ev of c.evidence) {
       mdLines.push(`  - **${ev.testTitle}** (\`${ev.specFile}\`): ${ev.message}`);
       if (ev.tracePath) mdLines.push(`    - Trace: \`npx playwright show-trace "${ev.tracePath}"\``);

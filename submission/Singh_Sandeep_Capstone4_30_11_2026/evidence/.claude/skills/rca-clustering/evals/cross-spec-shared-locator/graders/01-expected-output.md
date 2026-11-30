@@ -1,0 +1,4 @@
+- `totalClusters == 2`
+- First cluster (highest blast radius) has `category: "shared-locator-regression"`, `healerAction: "heal"`, `affectedSpecsCount: 3`
+- Error signatures contain zero ANSI escape sequences
+- Evidence entries include `tracePath` and `errorContextPath` when present in `attachments`

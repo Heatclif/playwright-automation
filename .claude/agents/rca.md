@@ -19,13 +19,14 @@ Triggered as `@rca` in two phases:
 | `playwrightResultsPath` | string | `artifacts/outputs/sprint<N>/playwright-results.json` (Playwright JSON report with `results[].attachments[]`) |
 | `rtmPath` | string | `artifacts/rtm/rtm.json` (for `acId`, `story`, `priority`, and `done` filtering in `final` phase) |
 | `healerPath` | string | Optional (`final` phase). `artifacts/outputs/sprint<N>/healer-analysis.json` |
+| `memoryPath` | string | Optional (`--memory`). `artifacts/memory.jsonl` for `known-recurring` vs `new-regression` tagging and prior context |
 | `phase` | string | `"triage"` or `"final"` (default: `"final"`) |
 | `outJsonPath` | string | `artifacts/outputs/sprint<N>/rca-report.json` |
 | `outMdPath` | string | `artifacts/outputs/sprint<N>/rca-report.md` |
 
 ## Outputs
 
-Write `rca-report.json` and `rca-report.md` via `@rca-clustering` (`.claude/skills/rca-clustering/scripts/cluster-failures.mjs`). Each cluster includes `clusterId`, `category`, `healerAction` (`heal | escalate | skip`), `highestPriority`, `signature`, `blastRadius`, `affectedSpecs`, `affectedACs`, and `evidence` (including `tracePath`, `screenshotPath`, and `errorContextPath`).
+Write `rca-report.json` and `rca-report.md` via `@rca-clustering` (`.claude/skills/rca-clustering/scripts/cluster-failures.mjs`). Each cluster includes `clusterId`, `category`, `healerAction` (`heal | escalate | skip`), `highestPriority`, `memoryStatus` (`known-recurring | new-regression`), optional `priorContext`, `signature`, `blastRadius`, `affectedSpecs`, `affectedACs`, and `evidence` (including `tracePath`, `screenshotPath`, and `errorContextPath`). In `final` phase, append cluster decisions and notes to `artifacts/memory.jsonl`.
 
 ## Guardrails
 
