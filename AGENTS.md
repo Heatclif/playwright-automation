@@ -4,7 +4,7 @@ This repository's canonical agent and skill definitions live in `.claude/` (`age
 
 ## Registered Agents
 
-When a user or workflow invokes one of these agents (e.g., `@orchestrator`, `@planner`, `@generator`, `@reviewer`, `@healer`, `@vidura`), load its canonical `.md` definition from `.claude/agents/` and run it as a subagent (using `define_subagent` + `invoke_subagent` in Antigravity, or native subagent delegation in Claude Code / Cursor):
+When a user or workflow invokes one of these agents (e.g., `@orchestrator`, `@planner`, `@generator`, `@reviewer`, `@healer`, `@rca`), load its canonical `.md` definition from `.claude/agents/` and run it as a subagent (using `define_subagent` + `invoke_subagent` in Antigravity, or native subagent delegation in Claude Code / Cursor):
 
 | Agent | Canonical Definition | Role |
 |---|---|---|
@@ -14,7 +14,6 @@ When a user or workflow invokes one of these agents (e.g., `@orchestrator`, `@pl
 | `@reviewer` | `.claude/agents/reviewer.md` | Adversarially reviews specs (14 rules + `artifacts/inputs/openapi.json`) and manual cases (`source: "manual"`) using `@review-framework-code` |
 | `@healer` | `.claude/agents/healer.md` | Classifies and repairs failing tests using `@script-healer` and `@failure-analysis` |
 | `@rca` | `.claude/agents/rca.md` | Cross-suite defect clustering and root-cause analysis (`triage` & `final`) using `@rca-clustering` |
-| `@vidura` | `.agents/agents/vidura/vidura.md` | Standalone Playwright TypeScript reviewer for KISS/YAGNI/DRY/SOLID (not part of `@orchestrator` workflow) |
 
 ## Canonical Skills & Paths
 
