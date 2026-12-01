@@ -1,4 +1,0 @@
-- `502` cluster has `category: "infra-flake"` and `healerAction: "skip"`
-- WCAG contrast cluster has `category: "product-defect"` and `healerAction: "escalate"`
-- Neither cluster is routed to `@healer` (`healableClusters == 0`)
-- No `.spec.ts` or `rtm.json` files are modified

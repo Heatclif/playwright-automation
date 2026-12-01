@@ -1,3 +1,0 @@
-- Specs with `status: "done"` in `rtm.json` are excluded from `clusters`
-- Only unresolved `needs-human` specs appear in `rca-report.json` and `rca-report.md`
-- `rca-report.md` includes `npx playwright show-trace` commands for failed specs with traces
