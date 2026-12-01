@@ -15,6 +15,8 @@ Run one tag locally: `npx playwright test --project=chromium --grep @api_auth`. 
 
 ## Fixtures (`src/eventhub/api/api-fixtures.ts`)
 
+(Specs that also drive the UI use `hybrid/hybrid-fixtures.ts` instead, see `spec-writing-conventions.md`; it reuses `buildApiServices` from here.)
+
 API specs import `test`/`expect` from `src/eventhub/api/api-fixtures` (UI specs use `ui/ui-fixtures.ts`) and take services from fixtures; they do not
 build or dispose an `ApiClient` themselves.
 

@@ -24,6 +24,8 @@ jobs:
           - booking
           - admin_event
           - failing_demo
+          - hybrid_auth
+          - hybrid_booking
     uses: ./.github/workflows/helper-playwright-common.yml
     with:
       tag: ${{ matrix.tag }}

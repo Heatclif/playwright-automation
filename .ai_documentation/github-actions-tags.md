@@ -33,7 +33,7 @@ Test login comes from `EVENTHUB_EMAIL` / `EVENTHUB_PASSWORD` (no defaults; `USER
 - MCP server: `mcp/allure-report` (needs Node 24). Skill: `.claude/skills/failure-analysis`. Claude is limited to that skill, the
   `list_all_tests` tool and the two skill scripts (the sync script skips itself in GHA, since gh-pages is already checked out); the workflow itself prints `allure-analysis/all-tests-tables.txt`.
 
-Only `regression.yml` needs editing to add a tag: UI tags go in `ui-regression`, API tags (`api_*`) in `api-regression`. The helpers are generic and use the tag as an input.
+Only `regression.yml` needs editing to add a tag: UI tags go in `ui-regression`, API tags (`api_*`) in `api-regression`; hybrid tags (`hybrid_*`, UI + API, need a browser) also go in `ui-regression`. The helpers are generic and use the tag as an input.
 
 ## Steps
 

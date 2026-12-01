@@ -49,7 +49,7 @@ export const test = base.extend<ApiFixtures>({
   },
 });
 
-function buildApiServices(client: ApiClient): ApiServices {
+export function buildApiServices(client: ApiClient): ApiServices {
   return {
     client,
     authApi: new AuthApi(client),
