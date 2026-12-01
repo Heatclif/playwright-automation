@@ -55,12 +55,12 @@ export class EventsApi {
   /**
    * Fetch a single event by numeric ID.
    */
-  async get_event_by_id(id: number): Promise<ApiResponse<EventSingleResponse>> {
+  async get_event_by_id(id: number | string): Promise<ApiResponse<EventSingleResponse>> {
     return this.client.get<EventSingleResponse>(`/events/${id}`);
   }
 
   /** CamelCase alias for get_event_by_id */
-  async getEventById(id: number): Promise<ApiResponse<EventSingleResponse>> {
+  async getEventById(id: number | string): Promise<ApiResponse<EventSingleResponse>> {
     return this.get_event_by_id(id);
   }
 
@@ -68,7 +68,7 @@ export class EventsApi {
    * Update an existing event by ID.
    */
   async update_event(
-    id: number,
+    id: number | string,
     payload: Partial<CreateEventInput>
   ): Promise<ApiResponse<EventSingleResponse>> {
     return this.client.put<EventSingleResponse>(`/events/${id}`, payload);
@@ -85,7 +85,7 @@ export class EventsApi {
   /**
    * Permanently delete an event by ID.
    */
-  async delete_event(id: number): Promise<ApiResponse<{ success: boolean; message?: string }>> {
+  async delete_event(id: number | string): Promise<ApiResponse<{ success: boolean; message?: string }>> {
     return this.client.delete<{ success: boolean; message?: string }>(`/events/${id}`);
   }
 

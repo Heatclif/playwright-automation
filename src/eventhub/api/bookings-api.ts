@@ -68,7 +68,7 @@ export class BookingsApi {
   /**
    * Fetch a booking by numeric ID.
    */
-  async get_booking_by_id(id: number): Promise<ApiResponse<BookingSingleResponse>> {
+  async get_booking_by_id(id: number | string): Promise<ApiResponse<BookingSingleResponse>> {
     return this.client.get<BookingSingleResponse>(`/bookings/${id}`);
   }
 
@@ -80,7 +80,7 @@ export class BookingsApi {
   /**
    * Cancel (delete) a booking and restore available seats.
    */
-  async cancel_booking(id: number): Promise<ApiResponse<CancelBookingResponse>> {
+  async cancel_booking(id: number | string): Promise<ApiResponse<CancelBookingResponse>> {
     return this.client.delete<CancelBookingResponse>(`/bookings/${id}`);
   }
 

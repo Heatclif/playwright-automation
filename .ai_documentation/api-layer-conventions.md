@@ -39,6 +39,8 @@ Flow in a spec: data layer -> builder -> `*Api` method -> assertions in the spec
   (`EVENTHUB_EMAIL` / `EVENTHUB_PASSWORD`, same account as the UI, no defaults). Registration uses `generateNewUser()`.
 - **Login is asserted in the `authedApi` fixture** (status 200 and a token), so a bad login fails there and not as a later 401.
 - **Prices are strings** in API responses (`"999"`, `"1998"`): `EventItem.price` and `BookingItem.totalPrice` are typed `string`; compare with `Number(...)` or against `.toString()`. Request payloads (`CreateEventInput.price`) stay `number`.
+- **ID parameters** on `get_event_by_id`, `update_event`, `delete_event`, `get_booking_by_id` and `cancel_booking` accept `number | string`, so specs can send a malformed ID (`apiTestData.events.invalidId`) in negative tests.
+- **Cancelling deletes**: `DELETE /bookings/:id` removes the booking (a second cancel or a GET returns 404), so `status=cancelled` listings are normally empty.
 - **Booking refs** are `<letter>-<6 alphanumerics>` with a varying prefix; match `/^[A-Z]-[A-Z0-9]{6}$/`.
 - **Logging**: each call is printed to the console and attached to the test (so it appears in Allure). `password`, `token` and
   `authorization` values are masked as `***` by `redact()` in `api-client.ts`. Add any new secret field name to `SENSITIVE_KEYS`.
