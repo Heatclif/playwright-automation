@@ -36,8 +36,8 @@ test.describe('Bookings', { tag: '@booking' }, () => {
     await eventsPage.bookEvent(FEATURED_EVENT.title);
     await expect(eventDetailsPage.totalPrice).toHaveText(totalFor(1));
 
-    // Increase, then decrease, one ticket at a time, then jump to many tickets.
-    for (const tickets of [3, 2, 1, 9]) {
+    // Increase, then decrease, one ticket at a time, then jump to the per-booking maximum (the app caps it at 8).
+    for (const tickets of [3, 2, 1, 8]) {
       await eventDetailsPage.setTickets(tickets);
       await expect(eventDetailsPage.ticketCount).toHaveText(String(tickets));
       await expect(eventDetailsPage.totalPrice).toHaveText(totalFor(tickets));

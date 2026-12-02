@@ -59,6 +59,9 @@ export const apiTestData = {
       password: 'Password@123',
     },
     wrongPassword: 'WrongPassword_999!',
+    missingFieldsUser: {} as { email?: string; password?: string },
+    notAToken: 'not-a-valid-token',
+    malformedJwt: 'abc.def.ghi',
   },
 
   events: {
@@ -131,6 +134,11 @@ export const apiTestData = {
       price: 500,
       totalSeats: 20,
     },
+    nonExistentId: 99999999,
+    invalidId: 'abc',
+    noMatchCity: 'NoSuchCity_Zzzzqq',
+    invalidDate: 'not-a-date',
+    imageUrl: 'https://example.com/event-image.png',
     invalidCategoryEvent: {
       title: 'Invalid Category Event',
       category: 'InvalidCategoryName',
@@ -191,6 +199,26 @@ export const apiTestData = {
       customerPhone: '12345',
       quantity: 1,
     },
+    minNameBooking: {
+      customerName: 'Al',
+      customerEmail: 'al.min@example.com',
+      customerPhone: '+91-9876543216',
+      quantity: 1,
+    },
+    minPhoneBooking: {
+      customerName: 'Meera Nair',
+      customerEmail: 'meera.nair@example.com',
+      customerPhone: '1234567890',
+      quantity: 1,
+    },
+    negativeQuantityBooking: {
+      customerName: 'Rohit Gupta',
+      customerEmail: 'rohit.gupta@example.com',
+      customerPhone: '+91-9876543213',
+      quantity: -1,
+    },
+    nonExistentRef: 'X-ZZZZZZ',
+    invalidStatus: 'bogus',
     filterData: {
       status: 'confirmed' as const,
       page: 1,

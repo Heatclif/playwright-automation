@@ -33,6 +33,7 @@ src/eventhub/
     components/      reusable UI pieces (Form, NavBar, ConfirmDialog)
     pages/           one class per page, extending BasePage
   api/               api-fixtures.ts (custom `test` for API specs: `api` / `authedApi`, no browser), ApiClient, per-endpoint API classes, builders, data layer (see api-layer-conventions.md)
-tests/eventhub/      specs (one file per feature area); tests/eventhub/api/ runs in the `api-regression` CI job
+  hybrid/            hybrid-fixtures.ts (UI `test` + `api` / `authedApi` / `apiEvent`) for specs that mix UI and API
+tests/eventhub/      specs (one file per feature area); tests/eventhub/api/ runs in the `api-regression` CI job; tests/eventhub/hybrid/ (UI + API) runs in `ui-regression`
 .github/workflows/   regression.yml (matrix) + helper-*.yml (reusable)
 ```

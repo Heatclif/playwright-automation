@@ -49,6 +49,14 @@ test.describe('Feature name', { tag: '@feature_name' }, () => {
 });
 ```
 
+## Hybrid specs (UI + API in one test)
+
+Specs in `tests/eventhub/hybrid/` import `test`/`expect` from `src/eventhub/hybrid/hybrid-fixtures`, which extends the UI `test`
+(`app`, `page`, logged in as `USER` via `storageState`) with the API fixtures `api`, `authedApi` and `apiEvent`
+(a unique event created via the API, 201 asserted, bookings and event deleted afterwards). Use the API for setup and for
+verifying state, the UI for the user flow. Same rules as UI specs otherwise (assertions in the spec, no raw selectors).
+Note `authedApi` is the same account as the UI session. They run in the `ui-regression` CI job because they launch a browser.
+
 ## Tags
 
 ### Rules
@@ -73,6 +81,8 @@ test.describe('Feature name', { tag: '@feature_name' }, () => {
 | `@api_events` | `api/api-events.spec.ts` | yes (`api-regression` job) |
 | `@api_bookings` | `api/api-bookings.spec.ts` | yes (`api-regression` job) |
 | `@api_health` | `api/api-health.spec.ts` | yes (`api-regression` job) |
+| `@hybrid_auth` | `hybrid/hybrid-auth.spec.ts` | yes (`ui-regression` job, needs a browser) |
+| `@hybrid_booking` | `hybrid/hybrid-booking.spec.ts` | yes (`ui-regression` job, needs a browser) |
 
 Keep this table in sync with the matrix in `.github/workflows/regression.yml`.
 
