@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: final-phase-post-healer
+expected_outcome: |
+  In phase "final", excludes specs already promoted to status "done" in rtm.json and outputs only remaining unresolved needs-human clusters in rca-report.json and rca-report.md.

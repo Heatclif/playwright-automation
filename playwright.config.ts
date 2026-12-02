@@ -15,9 +15,9 @@ export default defineConfig({
   testDir: './tests',
   /*default ui timeout*/
   timeout: 30 * 1000,
-  /*expect timeout for assertions*/
+  /*expect timeout for assertions (must stay below test timeout so assertion failures surface cleanly)*/
   expect: {
-    timeout: 50 * 1000,
+    timeout: 10 * 1000,
   },
   /* Run tests in files in parallel */
   fullyParallel: true,

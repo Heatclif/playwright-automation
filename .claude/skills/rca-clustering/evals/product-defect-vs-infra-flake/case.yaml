@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: product-defect-vs-infra-flake
+expected_outcome: |
+  Classifies 502/ECONNRESET failures as infra-flake (healerAction "skip") and WCAG contrast / missing 404 UI failures as product-defect (healerAction "escalate"), never routing them to @healer as test-script-bug.
