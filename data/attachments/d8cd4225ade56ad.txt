@@ -1,0 +1,64 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/events -> 201
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events",
+    "body": {
+      "title": "API Tech Summit 1796359149979_8432",
+      "description": "Automated test event created at 2026-12-04T04:39:09.979Z",
+      "category": "Conference",
+      "venue": "Bangalore Tech Park",
+      "city": "Bangalore",
+      "eventDate": "2027-01-03T09:30:00.000Z",
+      "price": 999,
+      "totalSeats": 50,
+      "imageUrl": null
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 85930,
+        "title": "API Tech Summit 1796359149979_8432",
+        "description": "Automated test event created at 2026-12-04T04:39:09.979Z",
+        "category": "Conference",
+        "venue": "Bangalore Tech Park",
+        "city": "Bangalore",
+        "eventDate": "2027-01-03T09:30:00.000Z",
+        "price": "999",
+        "totalSeats": 50,
+        "availableSeats": 50,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-04T04:39:10.120Z",
+        "updatedAt": "2026-12-04T04:39:10.120Z"
+      },
+      "message": "Event created successfully"
+    }
+  }
+}

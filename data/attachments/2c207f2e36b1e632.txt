@@ -1,0 +1,133 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1 -> 200
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1",
+    "params": {
+      "city": "Bangalore",
+      "limit": 5,
+      "page": 1
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 85931,
+          "title": "Cancel Restore Event 1796359150779_3552",
+          "description": "Automated test event created at 2026-12-04T04:39:10.779Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-03T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 10,
+          "availableSeats": 10,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-04T04:39:10.904Z",
+          "updatedAt": "2026-12-04T04:39:10.904Z"
+        },
+        {
+          "id": 85930,
+          "title": "API Tech Summit 1796359149979_8432",
+          "description": "Automated test event created at 2026-12-04T04:39:09.979Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-03T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 50,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-04T04:39:10.120Z",
+          "updatedAt": "2026-12-04T04:39:10.120Z"
+        },
+        {
+          "id": 85929,
+          "title": "Ref Lookup Event 1796359148167_6640",
+          "description": "Automated test event created at 2026-12-04T04:39:08.168Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-03T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 49,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-04T04:39:08.294Z",
+          "updatedAt": "2026-12-04T04:39:08.294Z"
+        },
+        {
+          "id": 85928,
+          "title": "Seat Test Event 1796359146550",
+          "description": "",
+          "category": "Workshop",
+          "venue": "Room 101",
+          "city": "Bangalore",
+          "eventDate": "2026-12-11T09:00:00.000Z",
+          "price": "500",
+          "totalSeats": 25,
+          "availableSeats": 22,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-04T04:39:06.682Z",
+          "updatedAt": "2026-12-04T04:39:06.682Z"
+        },
+        {
+          "id": 85927,
+          "title": "Booking Target Event 1796359145148_5785",
+          "description": "",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-03T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 48,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-04T04:39:05.287Z",
+          "updatedAt": "2026-12-04T04:39:05.287Z"
+        }
+      ],
+      "pagination": {
+        "total": 5,
+        "page": 1,
+        "limit": 5,
+        "totalPages": 1
+      }
+    }
+  }
+}

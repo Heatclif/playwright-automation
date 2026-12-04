@@ -1,0 +1,144 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/events -> 201
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events",
+    "body": {
+      "title": "Seat Test Event 1796359146550",
+      "category": "Workshop",
+      "venue": "Room 101",
+      "city": "Bangalore",
+      "eventDate": "2026-12-11T09:00:00.000Z",
+      "price": 500,
+      "totalSeats": 25
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 85928,
+        "title": "Seat Test Event 1796359146550",
+        "description": "",
+        "category": "Workshop",
+        "venue": "Room 101",
+        "city": "Bangalore",
+        "eventDate": "2026-12-11T09:00:00.000Z",
+        "price": "500",
+        "totalSeats": 25,
+        "availableSeats": 25,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-04T04:39:06.682Z",
+        "updatedAt": "2026-12-04T04:39:06.682Z"
+      },
+      "message": "Event created successfully"
+    }
+  }
+}
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/bookings -> 201
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/bookings",
+    "body": {
+      "eventId": 85928,
+      "customerName": "Priya Sharma",
+      "customerEmail": "priya.sharma@example.com",
+      "customerPhone": "+91-9876543210",
+      "quantity": 3
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 91098,
+        "eventId": 85928,
+        "userId": 17488,
+        "customerName": "Priya Sharma",
+        "customerEmail": "priya.sharma@example.com",
+        "customerPhone": "+91-9876543210",
+        "quantity": 3,
+        "totalPrice": "1500",
+        "status": "confirmed",
+        "bookingRef": "S-OAY1QF",
+        "createdAt": "2026-12-04T04:39:06.922Z",
+        "updatedAt": "2026-12-04T04:39:06.922Z",
+        "event": {
+          "id": 85928,
+          "title": "Seat Test Event 1796359146550",
+          "description": "",
+          "category": "Workshop",
+          "venue": "Room 101",
+          "city": "Bangalore",
+          "eventDate": "2026-12-11T09:00:00.000Z",
+          "price": "500",
+          "totalSeats": 25,
+          "availableSeats": 25,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-04T04:39:06.682Z",
+          "updatedAt": "2026-12-04T04:39:06.682Z"
+        }
+      },
+      "message": "Booking confirmed!"
+    }
+  }
+}
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/events/85928 -> 200
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events/85928"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 85928,
+        "title": "Seat Test Event 1796359146550",
+        "description": "",
+        "category": "Workshop",
+        "venue": "Room 101",
+        "city": "Bangalore",
+        "eventDate": "2026-12-11T09:00:00.000Z",
+        "price": "500",
+        "totalSeats": 25,
+        "availableSeats": 22,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-04T04:39:06.682Z",
+        "updatedAt": "2026-12-04T04:39:06.682Z"
+      }
+    }
+  }
+}

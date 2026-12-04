@@ -1,0 +1,39 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events",
+    "body": {
+      "title": "Event to Delete 1796359155367_4996",
+      "category": "Conference",
+      "venue": "Bangalore Tech Park",
+      "city": "Bangalore",
+      "eventDate": "2027-01-03T09:30:00.000Z",
+      "price": 999,
+      "totalSeats": 50
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 85935,
+        "title": "Event to Delete 1796359155367_4996",
+        "description": "",
+        "category": "Conference",
+        "venue": "Bangalore Tech Park",
+        "city": "Bangalore",
+        "eventDate": "2027-01-03T09:30:00.000Z",
+        "price": "999",
+        "totalSeats": 50,
+        "availableSeats": 50,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-04T04:39:15.513Z",
+        "updatedAt": "2026-12-04T04:39:15.513Z"
+      },
+      "message": "Event created successfully"
+    }
+  }
+}

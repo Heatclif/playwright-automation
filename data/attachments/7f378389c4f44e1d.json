@@ -1,0 +1,39 @@
+{
+  "request": {
+    "method": "PUT",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events/85934",
+    "body": {
+      "title": "Updated Global Tech Summit 2026 - Keynote Edition",
+      "price": 2200,
+      "totalSeats": 120,
+      "category": "Conference",
+      "venue": "Bangalore Tech Park",
+      "city": "Bangalore",
+      "eventDate": "2027-01-03T09:30:00.000Z"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 85934,
+        "title": "Updated Global Tech Summit 2026 - Keynote Edition",
+        "description": "",
+        "category": "Conference",
+        "venue": "Bangalore Tech Park",
+        "city": "Bangalore",
+        "eventDate": "2027-01-03T09:30:00.000Z",
+        "price": "2200",
+        "totalSeats": 120,
+        "availableSeats": 50,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-04T04:39:14.006Z",
+        "updatedAt": "2026-12-04T04:39:14.263Z"
+      },
+      "message": "Event updated successfully"
+    }
+  }
+}

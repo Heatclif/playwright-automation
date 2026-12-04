@@ -1,0 +1,141 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/bookings?status=confirmed&limit=10&page=1 -> 200
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/bookings?status=confirmed&limit=10&page=1",
+    "params": {
+      "status": "confirmed",
+      "limit": 10,
+      "page": 1
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 91099,
+          "eventId": 85929,
+          "userId": 17488,
+          "customerName": "Aarav Mehta",
+          "customerEmail": "aarav.mehta@example.com",
+          "customerPhone": "+91-9876543211",
+          "quantity": 1,
+          "totalPrice": "999",
+          "status": "confirmed",
+          "bookingRef": "R-UGGA2Q",
+          "createdAt": "2026-12-04T04:39:08.541Z",
+          "updatedAt": "2026-12-04T04:39:08.541Z",
+          "event": {
+            "id": 85929,
+            "title": "Ref Lookup Event 1796359148167_6640",
+            "description": "Automated test event created at 2026-12-04T04:39:08.168Z",
+            "category": "Conference",
+            "venue": "Bangalore Tech Park",
+            "city": "Bangalore",
+            "eventDate": "2027-01-03T09:30:00.000Z",
+            "price": "999",
+            "totalSeats": 50,
+            "availableSeats": 50,
+            "imageUrl": null,
+            "isStatic": false,
+            "userId": 17488,
+            "createdAt": "2026-12-04T04:39:08.294Z",
+            "updatedAt": "2026-12-04T04:39:08.294Z"
+          }
+        },
+        {
+          "id": 91098,
+          "eventId": 85928,
+          "userId": 17488,
+          "customerName": "Priya Sharma",
+          "customerEmail": "priya.sharma@example.com",
+          "customerPhone": "+91-9876543210",
+          "quantity": 3,
+          "totalPrice": "1500",
+          "status": "confirmed",
+          "bookingRef": "S-OAY1QF",
+          "createdAt": "2026-12-04T04:39:06.922Z",
+          "updatedAt": "2026-12-04T04:39:06.922Z",
+          "event": {
+            "id": 85928,
+            "title": "Seat Test Event 1796359146550",
+            "description": "",
+            "category": "Workshop",
+            "venue": "Room 101",
+            "city": "Bangalore",
+            "eventDate": "2026-12-11T09:00:00.000Z",
+            "price": "500",
+            "totalSeats": 25,
+            "availableSeats": 25,
+            "imageUrl": null,
+            "isStatic": false,
+            "userId": 17488,
+            "createdAt": "2026-12-04T04:39:06.682Z",
+            "updatedAt": "2026-12-04T04:39:06.682Z"
+          }
+        },
+        {
+          "id": 91097,
+          "eventId": 85927,
+          "userId": 17488,
+          "customerName": "Priya Sharma",
+          "customerEmail": "priya.sharma@example.com",
+          "customerPhone": "+91-9876543210",
+          "quantity": 2,
+          "totalPrice": "1998",
+          "status": "confirmed",
+          "bookingRef": "B-NG0FZZ",
+          "createdAt": "2026-12-04T04:39:05.529Z",
+          "updatedAt": "2026-12-04T04:39:05.529Z",
+          "event": {
+            "id": 85927,
+            "title": "Booking Target Event 1796359145148_5785",
+            "description": "",
+            "category": "Conference",
+            "venue": "Bangalore Tech Park",
+            "city": "Bangalore",
+            "eventDate": "2027-01-03T09:30:00.000Z",
+            "price": "999",
+            "totalSeats": 50,
+            "availableSeats": 50,
+            "imageUrl": null,
+            "isStatic": false,
+            "userId": 17488,
+            "createdAt": "2026-12-04T04:39:05.287Z",
+            "updatedAt": "2026-12-04T04:39:05.287Z"
+          }
+        }
+      ],
+      "pagination": {
+        "total": 3,
+        "page": 1,
+        "limit": 10,
+        "totalPages": 1
+      }
+    }
+  }
+}

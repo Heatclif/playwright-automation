@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events",
+    "body": {
+      "title": "Cancel Restore Event 1796359150779_3552",
+      "description": "Automated test event created at 2026-12-04T04:39:10.779Z",
+      "category": "Conference",
+      "venue": "Bangalore Tech Park",
+      "city": "Bangalore",
+      "eventDate": "2027-01-03T09:30:00.000Z",
+      "price": 999,
+      "totalSeats": 10,
+      "imageUrl": null
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 85931,
+        "title": "Cancel Restore Event 1796359150779_3552",
+        "description": "Automated test event created at 2026-12-04T04:39:10.779Z",
+        "category": "Conference",
+        "venue": "Bangalore Tech Park",
+        "city": "Bangalore",
+        "eventDate": "2027-01-03T09:30:00.000Z",
+        "price": "999",
+        "totalSeats": 10,
+        "availableSeats": 10,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-04T04:39:10.904Z",
+        "updatedAt": "2026-12-04T04:39:10.904Z"
+      },
+      "message": "Event created successfully"
+    }
+  }
+}
