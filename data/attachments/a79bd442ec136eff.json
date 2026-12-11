@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events/93365"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 93365,
+        "title": "Seat Test Event 1797018952635",
+        "description": "",
+        "category": "Workshop",
+        "venue": "Room 101",
+        "city": "Bangalore",
+        "eventDate": "2026-12-18T09:00:00.000Z",
+        "price": "500",
+        "totalSeats": 25,
+        "availableSeats": 22,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-11T19:55:52.778Z",
+        "updatedAt": "2026-12-11T19:55:52.778Z"
+      }
+    }
+  }
+}

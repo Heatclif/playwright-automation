@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events",
+    "body": {
+      "title": "Max Seat Event 1797018959050_7621",
+      "description": "Automated test event created at 2026-12-11T19:55:59.050Z",
+      "category": "Conference",
+      "venue": "Bangalore Tech Park",
+      "city": "Bangalore",
+      "eventDate": "2027-01-10T09:30:00.000Z",
+      "price": 999,
+      "totalSeats": 100,
+      "imageUrl": null
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 93369,
+        "title": "Max Seat Event 1797018959050_7621",
+        "description": "Automated test event created at 2026-12-11T19:55:59.050Z",
+        "category": "Conference",
+        "venue": "Bangalore Tech Park",
+        "city": "Bangalore",
+        "eventDate": "2027-01-10T09:30:00.000Z",
+        "price": "999",
+        "totalSeats": 100,
+        "availableSeats": 100,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-11T19:55:59.200Z",
+        "updatedAt": "2026-12-11T19:55:59.200Z"
+      },
+      "message": "Event created successfully"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events/93366"
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "error": "Event with id 93366 not found"
+    }
+  }
+}

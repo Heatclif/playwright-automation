@@ -1,0 +1,116 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1 -> 200
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1",
+    "params": {
+      "city": "Bangalore",
+      "limit": 5,
+      "page": 1
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 93361,
+          "title": "API Tech Summit 1797018947480_2850",
+          "description": "Automated test event created at 2026-12-11T19:55:47.480Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-10T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 50,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-11T19:55:47.626Z",
+          "updatedAt": "2026-12-11T19:55:47.626Z"
+        },
+        {
+          "id": 91725,
+          "title": "Updated Global Tech Summit 2026 - Keynote Edition",
+          "description": "",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-09T09:30:00.000Z",
+          "price": "2200",
+          "totalSeats": 120,
+          "availableSeats": 50,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-10T18:41:19.571Z",
+          "updatedAt": "2026-12-10T18:41:19.791Z"
+        },
+        {
+          "id": 91723,
+          "title": "API Tech Summit 1796928076310_9885",
+          "description": "Automated test event created at 2026-12-10T18:41:16.310Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-09T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 50,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-10T18:41:16.420Z",
+          "updatedAt": "2026-12-10T18:41:16.420Z"
+        },
+        {
+          "id": 91722,
+          "title": "Max Seat Event 1796928074089_9121",
+          "description": "Automated test event created at 2026-12-10T18:41:14.089Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-09T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 100,
+          "availableSeats": 100,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-10T18:41:14.223Z",
+          "updatedAt": "2026-12-10T18:41:14.223Z"
+        }
+      ],
+      "pagination": {
+        "total": 4,
+        "page": 1,
+        "limit": 5,
+        "totalPages": 1
+      }
+    }
+  }
+}
