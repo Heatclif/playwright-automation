@@ -1,0 +1,133 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1 -> 200
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1",
+    "params": {
+      "city": "Bangalore",
+      "limit": 5,
+      "page": 1
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 114946,
+          "title": "API Tech Summit 1798196101640_3568",
+          "description": "Automated test event created at 2026-12-25T10:55:01.640Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-24T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 50,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-25T10:55:01.774Z",
+          "updatedAt": "2026-12-25T10:55:01.774Z"
+        },
+        {
+          "id": 114945,
+          "title": "Max Seat Event 1798196093607_1023",
+          "description": "Automated test event created at 2026-12-25T10:54:53.607Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-24T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 100,
+          "availableSeats": 100,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-25T10:54:53.742Z",
+          "updatedAt": "2026-12-25T10:54:53.742Z"
+        },
+        {
+          "id": 114944,
+          "title": "Cancel Restore Event 1798196091691_7952",
+          "description": "Automated test event created at 2026-12-25T10:54:51.691Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-24T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 10,
+          "availableSeats": 10,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-25T10:54:51.831Z",
+          "updatedAt": "2026-12-25T10:54:51.831Z"
+        },
+        {
+          "id": 114943,
+          "title": "Ref Lookup Event 1798196088862_514",
+          "description": "Automated test event created at 2026-12-25T10:54:48.862Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-24T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 49,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-25T10:54:49.001Z",
+          "updatedAt": "2026-12-25T10:54:49.001Z"
+        },
+        {
+          "id": 114942,
+          "title": "Seat Test Event 1798196087190",
+          "description": "",
+          "category": "Workshop",
+          "venue": "Room 101",
+          "city": "Bangalore",
+          "eventDate": "2027-01-01T09:00:00.000Z",
+          "price": "500",
+          "totalSeats": 25,
+          "availableSeats": 22,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2026-12-25T10:54:47.325Z",
+          "updatedAt": "2026-12-25T10:54:47.325Z"
+        }
+      ],
+      "pagination": {
+        "total": 6,
+        "page": 1,
+        "limit": 5,
+        "totalPages": 2
+      }
+    }
+  }
+}

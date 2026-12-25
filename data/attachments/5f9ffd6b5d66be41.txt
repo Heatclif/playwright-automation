@@ -1,0 +1,90 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/events -> 201
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events",
+    "body": {
+      "title": "Event to Delete 1798196107557_6419",
+      "category": "Conference",
+      "venue": "Bangalore Tech Park",
+      "city": "Bangalore",
+      "eventDate": "2027-01-24T09:30:00.000Z",
+      "price": 999,
+      "totalSeats": 50
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 114949,
+        "title": "Event to Delete 1798196107557_6419",
+        "description": "",
+        "category": "Conference",
+        "venue": "Bangalore Tech Park",
+        "city": "Bangalore",
+        "eventDate": "2027-01-24T09:30:00.000Z",
+        "price": "999",
+        "totalSeats": 50,
+        "availableSeats": 50,
+        "imageUrl": null,
+        "isStatic": false,
+        "userId": 17488,
+        "createdAt": "2026-12-25T10:55:07.771Z",
+        "updatedAt": "2026-12-25T10:55:07.771Z"
+      },
+      "message": "Event created successfully"
+    }
+  }
+}
+[API] DELETE https://api.eventhub.rahulshettyacademy.com/api/events/114949 -> 200
+{
+  "request": {
+    "method": "DELETE",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events/114949"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Event deleted successfully"
+    }
+  }
+}
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/events/114949 -> 404
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events/114949"
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "error": "Event with id 114949 not found"
+    }
+  }
+}
