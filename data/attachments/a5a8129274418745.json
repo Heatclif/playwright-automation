@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/bookings",
+    "body": {
+      "eventId": 121324,
+      "customerName": "Priya Sharma",
+      "customerEmail": "priya.sharma@example.com",
+      "customerPhone": "+91-9876543210",
+      "quantity": 2
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 130446,
+        "eventId": 121324,
+        "userId": 17488,
+        "customerName": "Priya Sharma",
+        "customerEmail": "priya.sharma@example.com",
+        "customerPhone": "+91-9876543210",
+        "quantity": 2,
+        "totalPrice": "1998",
+        "status": "confirmed",
+        "bookingRef": "C-GXB2LI",
+        "createdAt": "2027-01-01T11:36:03.755Z",
+        "updatedAt": "2027-01-01T11:36:03.755Z",
+        "event": {
+          "id": 121324,
+          "title": "Cancel Restore Event 1798803363357_5996",
+          "description": "Automated test event created at 2027-01-01T11:36:03.357Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-31T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 10,
+          "availableSeats": 10,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2027-01-01T11:36:03.506Z",
+          "updatedAt": "2027-01-01T11:36:03.506Z"
+        }
+      },
+      "message": "Booking confirmed!"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/bookings",
+    "body": {
+      "eventId": 121320,
+      "customerName": "Aarav Mehta",
+      "customerEmail": "aarav.mehta@example.com",
+      "customerPhone": "+91-9876543211",
+      "quantity": 1
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 130445,
+        "eventId": 121320,
+        "userId": 17488,
+        "customerName": "Aarav Mehta",
+        "customerEmail": "aarav.mehta@example.com",
+        "customerPhone": "+91-9876543211",
+        "quantity": 1,
+        "totalPrice": "999",
+        "status": "confirmed",
+        "bookingRef": "R-DT8JW4",
+        "createdAt": "2027-01-01T11:36:00.782Z",
+        "updatedAt": "2027-01-01T11:36:00.782Z",
+        "event": {
+          "id": 121320,
+          "title": "Ref Lookup Event 1798803360330_2210",
+          "description": "Automated test event created at 2027-01-01T11:36:00.330Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-31T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 50,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2027-01-01T11:36:00.549Z",
+          "updatedAt": "2027-01-01T11:36:00.549Z"
+        }
+      },
+      "message": "Booking confirmed!"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/login -> 200
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/login",
+    "body": {
+      "email": "natsuerza4321@gmail.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 17488,
+        "email": "natsuerza4321@gmail.com"
+      }
+    }
+  }
+}
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1 -> 200
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/events?city=Bangalore&limit=5&page=1",
+    "params": {
+      "city": "Bangalore",
+      "limit": 5,
+      "page": 1
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 121319,
+          "title": "Seat Test Event 1798803358319",
+          "description": "",
+          "category": "Workshop",
+          "venue": "Room 101",
+          "city": "Bangalore",
+          "eventDate": "2027-01-08T09:00:00.000Z",
+          "price": "500",
+          "totalSeats": 25,
+          "availableSeats": 22,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2027-01-01T11:35:58.443Z",
+          "updatedAt": "2027-01-01T11:35:58.443Z"
+        },
+        {
+          "id": 121318,
+          "title": "API Tech Summit 1798803357163_205",
+          "description": "Automated test event created at 2027-01-01T11:35:57.163Z",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-31T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 50,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2027-01-01T11:35:57.289Z",
+          "updatedAt": "2027-01-01T11:35:57.289Z"
+        },
+        {
+          "id": 121317,
+          "title": "Booking Target Event 1798803356208_9412",
+          "description": "",
+          "category": "Conference",
+          "venue": "Bangalore Tech Park",
+          "city": "Bangalore",
+          "eventDate": "2027-01-31T09:30:00.000Z",
+          "price": "999",
+          "totalSeats": 50,
+          "availableSeats": 48,
+          "imageUrl": null,
+          "isStatic": false,
+          "userId": 17488,
+          "createdAt": "2027-01-01T11:35:56.350Z",
+          "updatedAt": "2027-01-01T11:35:56.350Z"
+        }
+      ],
+      "pagination": {
+        "total": 3,
+        "page": 1,
+        "limit": 5,
+        "totalPages": 1
+      }
+    }
+  }
+}
